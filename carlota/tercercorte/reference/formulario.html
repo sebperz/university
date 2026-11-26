@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario · Aprendizaje sensible al costo</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="reference formula-sheet">
+
+  <header class="lesson-header">
+    <span class="kicker">Referencia</span>
+    <h1>Formulario de examen</h1>
+    <p class="lede">Una hoja para repasar después de las lecciones. No enseña nada nuevo. Si una fórmula no te suena, vuelve a la lección que la explica.</p>
+    <p class="byline">Curso de aprendizaje sensible al costo · Cuatro bloques</p>
+  </header>
+
+  <div class="callout warning">
+    <span class="label">Convención</span>
+    <p>En este curso, las filas de una matriz son la realidad y las columnas son la predicción. C<sub>FP</sub> es el costo de predecir positivo cuando era negativo. C<sub>FN</sub> es el costo de predecir negativo cuando era positivo. Weka usa filas predichas y columnas reales. Lee las etiquetas antes de copiar una matriz.</p>
+  </div>
+
+  <h2>1. Matriz de confusión y costos</h2>
+
+  <div class="formula">
+    <span class="eq">Costo total = FP × C<sub>FP</sub> + FN × C<sub>FN</sub></span>
+    <span class="note">Los aciertos cuestan cero en el caso base. Si cuestan algo, usa la matriz completa.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">Costo promedio por instancia = costo total / N</span>
+    <span class="note">N es el número de instancias evaluadas.</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Celda</th>
+          <th>Significado</th>
+          <th>Costo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TP</td>
+          <td>Real positivo, predicho positivo</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td>FP</td>
+          <td>Real negativo, predicho positivo</td>
+          <td>C<sub>FP</sub></td>
+        </tr>
+        <tr>
+          <td>FN</td>
+          <td>Real positivo, predicho negativo</td>
+          <td>C<sub>FN</sub></td>
+        </tr>
+        <tr>
+          <td>TN</td>
+          <td>Real negativo, predicho negativo</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Umbral óptimo</h2>
+
+  <div class="formula">
+    <span class="eq">p* = <span class="frac"><span>C<sub>FP</sub></span><span>C<sub>FP</sub> + C<sub>FN</sub></span></span></span>
+    <span class="note">p* es el umbral que iguala el costo esperado de las dos acciones.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">E[costo | positivo] = (1 − p) × C<sub>FP</sub></span>
+    <span class="note">Si eliges positivo, solo pagas cuando el caso era negativo.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">E[costo | negativo] = p × C<sub>FN</sub></span>
+    <span class="note">Si eliges negativo, solo pagas cuando el caso era positivo.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">Decide positivo si p &gt; p*. Decide negativo si p &lt; p*. Si p = p*, da igual.</span>
+    <span class="note">El 0,5 solo aparece cuando C<sub>FP</sub> = C<sub>FN</sub>.</span>
+  </div>
+
+  <h2>3. ROC y líneas de iso-costo</h2>
+
+  <div class="formula">
+    <span class="eq">TPR = TP / (TP + FN) &nbsp;&nbsp;&nbsp; FPR = FP / (FP + TN)</span>
+    <span class="note">TPR es sensibilidad o recall. FPR es 1 − especificidad.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">pendiente de iso-costo = <span class="frac"><span>(1 − p) × C<sub>FP</sub></span><span>p × C<sub>FN</sub></span></span> = <span class="frac"><span>1 − PC(+)</span><span>PC(+)</span></span></span>
+    <span class="note">Para una condición de operación, el mejor clasificador toca la línea más baja.</span>
+  </div>
+
+  <h2>4. Curva de costo</h2>
+
+  <div class="formula">
+    <span class="eq">PC(+) = <span class="frac"><span>p(+) × C<sub>FN</sub></span><span>p(+) × C<sub>FN</sub> + (1 − p(+)) × C<sub>FP</sub></span></span></span>
+    <span class="note">PC(+) combina prevalencia y costos. Va de 0 a 1.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">NEC = FN × PC(+) + FP × (1 − PC(+))</span>
+    <span class="note">FN y FP son tasas, no conteos. Menor NEC es mejor.</span>
+  </div>
+
+  <p class="small muted">Si dos clasificadores tienen NEC distinto, gana el menor. Si sus líneas se cruzan, el ganador depende de PC(+).</p>
+
+  <h2>5. Datos, algoritmo y post-procesamiento</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Enfoque</th>
+          <th>Qué cambia</th>
+          <th>Ejemplos</th>
+          <th>Riesgo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Datos</td>
+          <td>Distribución del entrenamiento</td>
+          <td>SMOTE, Resample, ClassBalancer</td>
+          <td>Leakage, descalibración</td>
+        </tr>
+        <tr>
+          <td>Algoritmo</td>
+          <td>Función de pérdida o criterio</td>
+          <td>Pesos, árbol sensible al costo, MetaCost</td>
+          <td>Poco soporte, inestabilidad</td>
+        </tr>
+        <tr>
+          <td>Post-procesamiento</td>
+          <td>Regla de decisión</td>
+          <td>Umbral, costo esperado mínimo</td>
+          <td>Requiere calibración</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Weka</th>
+          <th>Familia</th>
+          <th>Qué hace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>CostSensitiveClassifier</code> con <code>minimizeExpectedCost=true</code></td>
+          <td>Post-procesamiento</td>
+          <td>Elige la clase con menor costo esperado</td>
+        </tr>
+        <tr>
+          <td><code>CostSensitiveClassifier</code> con <code>minimizeExpectedCost=false</code></td>
+          <td>Reweighting</td>
+          <td>Pesa las instancias durante el entrenamiento</td>
+        </tr>
+        <tr>
+          <td><code>ThresholdSelector</code></td>
+          <td>Post-procesamiento</td>
+          <td>Ajusta el umbral de decisión</td>
+        </tr>
+        <tr>
+          <td><code>Resample</code>, <code>SMOTE</code></td>
+          <td>Datos</td>
+          <td>Cambian la distribución del entrenamiento</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>6. Métricas de negocio</h2>
+
+  <div class="formula">
+    <span class="eq">Ahorro = costo base − costo del modelo</span>
+    <span class="note">La línea base puede ser no hacer nada o el programa actual.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">Beneficio neto = ahorro − costo de implementación</span>
+    <span class="note">Si el beneficio neto es negativo, el proyecto no se paga en ese periodo.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">ROI = <span class="frac"><span>beneficio neto</span><span>costo de implementación</span></span> × 100</span>
+    <span class="note">El ROI es del proyecto, no del modelo. Cambia con la línea base y el periodo.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">Falsas alarmas por 100 inspecciones = FP / (FP + TP) × 100</span>
+    <span class="note">Mide la carga operativa de revisar los positivos del modelo.</span>
+  </div>
+
+  <h2>7. Explicación sensible al costo</h2>
+
+  <p>Una explicación completa tiene cuatro partes: probabilidad, umbral, costo de cada acción y recomendación. SHAP y LIME explican la contribución de las variables, no la conveniencia económica de la decisión. La calibración es obligatoria si vas a comparar probabilidades con costos.</p>
+
+  <h2>Trampas de examen</h2>
+
+  <ul>
+    <li>Confundir matriz de confusión con matriz de costos. Una cuenta, la otra pone precio.</li>
+    <li>Copiar una matriz de Weka sin revisar la orientación de filas y columnas.</li>
+    <li>Usar 0,5 cuando los costos son distintos.</li>
+    <li>Elegir el modelo con mayor AUC sin mirar el punto de operación.</li>
+    <li>Comparar curvas ROC que se cruzan y declarar un ganador único.</li>
+    <li>Aplicar SMOTE antes de la validación cruzada.</li>
+    <li>Cambiar el umbral con probabilidades descalibradas.</li>
+    <li>Calcular ROI contra "no hacer nada" cuando la empresa ya tiene un programa.</li>
+  </ul>
+
+  <nav class="lesson-nav" aria-label="Navegación">
+    <a href="../lessons/index.html">← Mapa del curso</a>
+    <a class="next" href="../lessons/0001-matriz-de-costos.html">Lección 01 · El umbral que cuesta dinero →</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <p>Formulario de referencia. Curso de aprendizaje sensible al costo.</p>
+  <p><a href="../lessons/index.html">Lecciones</a> · <a href="../MISSION.md">Misión</a> · <a href="../RESOURCES.md">Recursos</a></p>
+</footer>
+
+</body>
+</html>

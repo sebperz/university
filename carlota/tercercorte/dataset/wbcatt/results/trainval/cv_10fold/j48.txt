@@ -1,0 +1,123 @@
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @19e1023e
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @19e1023e
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @19e1023e
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+
+=== Classifier model (full training set) ===
+
+J48 pruned tree
+------------------
+
+granularity = yes
+|   granule_type = small
+|   |   cytoplasm_colour = light blue: Neutrophil (2318.0/5.0)
+|   |   cytoplasm_colour = blue: Neutrophil (0.0)
+|   |   cytoplasm_colour = purple blue: Monocyte (2.0)
+|   granule_type = round: Eosinophil (2189.0/1.0)
+|   granule_type = coarse: Basophil (869.0/4.0)
+|   granule_type = nil: Eosinophil (1.0)
+granularity = no
+|   cell_size = big: Monocyte (848.0/8.0)
+|   cell_size = small
+|   |   chromatin_density = densely
+|   |   |   nuclear_cytoplasmic_ratio = low
+|   |   |   |   nucleus_shape = unsegmented-band: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = unsegmented-round: Lymphocyte (44.0/4.0)
+|   |   |   |   nucleus_shape = segmented-multilobed: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = segmented-bilobed: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = irregular
+|   |   |   |   |   cytoplasm_vacuole = no: Lymphocyte (2.0)
+|   |   |   |   |   cytoplasm_vacuole = yes: Monocyte (2.0)
+|   |   |   |   nucleus_shape = unsegmented-indented
+|   |   |   |   |   cytoplasm_colour = light blue: Monocyte (0.0)
+|   |   |   |   |   cytoplasm_colour = blue: Monocyte (22.0/2.0)
+|   |   |   |   |   cytoplasm_colour = purple blue
+|   |   |   |   |   |   cell_shape = round: Monocyte (29.0/9.0)
+|   |   |   |   |   |   cell_shape = irregular: Lymphocyte (3.0)
+|   |   |   nuclear_cytoplasmic_ratio = high: Lymphocyte (797.0/31.0)
+|   |   chromatin_density = loosely
+|   |   |   nucleus_shape = unsegmented-band: Monocyte (0.0)
+|   |   |   nucleus_shape = unsegmented-round: Lymphocyte (16.0/2.0)
+|   |   |   nucleus_shape = segmented-multilobed: Monocyte (0.0)
+|   |   |   nucleus_shape = segmented-bilobed: Monocyte (1.0)
+|   |   |   nucleus_shape = irregular: Monocyte (4.0/1.0)
+|   |   |   nucleus_shape = unsegmented-indented: Monocyte (52.0/2.0)
+
+Number of Leaves  : 	24
+
+Size of the tree : 	35
+
+
+Time taken to build model: 0.25 seconds
+
+Time taken to test model on training data: 0.05 seconds
+
+=== Error on training data ===
+
+Correctly Classified Instances        7130               99.0415 %
+Incorrectly Classified Instances        69                0.9585 %
+Kappa statistic                          0.9873
+Mean absolute error                      0.0071
+Root mean squared error                  0.0595
+Relative absolute error                  2.3408 %
+Root relative squared error             15.3    %
+Total Number of Instances             7199     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.995    0.001    0.995      0.995    0.995      0.995    0.999     0.992     Basophil
+                 1.000    0.000    1.000      1.000    1.000      0.999    1.000     0.999     Eosinophil
+                 0.974    0.006    0.957      0.974    0.965      0.961    0.996     0.956     Lymphocyte
+                 0.962    0.004    0.977      0.962    0.970      0.965    0.997     0.975     Monocyte
+                 0.998    0.001    0.998      0.998    0.998      0.997    0.999     0.997     Neutrophil
+Weighted Avg.    0.990    0.002    0.990      0.990    0.990      0.989    0.999     0.989     
+
+
+=== Confusion Matrix ===
+
+    a    b    c    d    e   <-- classified as
+  865    0    0    0    4 |    a = Basophil
+    1 2189    0    0    0 |    b = Eosinophil
+    0    0  825   21    1 |    c = Lymphocyte
+    0    0   37  938    0 |    d = Monocyte
+    3    1    0    1 2313 |    e = Neutrophil
+
+Time taken to perform cross-validation: 0.42 seconds
+
+
+=== Stratified cross-validation ===
+
+Correctly Classified Instances        7119               98.8887 %
+Incorrectly Classified Instances        80                1.1113 %
+Kappa statistic                          0.9853
+Mean absolute error                      0.0077
+Root mean squared error                  0.0637
+Relative absolute error                  2.5364 %
+Root relative squared error             16.3757 %
+Total Number of Instances             7199     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.995    0.001    0.995      0.995    0.995      0.995    0.998     0.986     Basophil
+                 0.999    0.000    1.000      0.999    0.999      0.999    1.000     0.999     Eosinophil
+                 0.968    0.006    0.953      0.968    0.961      0.956    0.994     0.934     Lymphocyte
+                 0.957    0.004    0.972      0.957    0.964      0.959    0.994     0.966     Monocyte
+                 0.998    0.002    0.997      0.998    0.997      0.996    0.998     0.995     Neutrophil
+Weighted Avg.    0.989    0.002    0.989      0.989    0.989      0.987    0.997     0.984     
+
+
+=== Confusion Matrix ===
+
+    a    b    c    d    e   <-- classified as
+  865    0    0    0    4 |    a = Basophil
+    1 2188    0    0    1 |    b = Eosinophil
+    0    0  820   26    1 |    c = Lymphocyte
+    0    0   40  933    2 |    d = Monocyte
+    3    1    0    1 2313 |    e = Neutrophil
+

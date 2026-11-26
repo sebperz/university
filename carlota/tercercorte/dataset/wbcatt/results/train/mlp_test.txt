@@ -1,0 +1,433 @@
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @5ba23b66
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @5ba23b66
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @5ba23b66
+Add --add-opens java.base/java.lang=ALL-UNNAMED as an option after the java command.
+
+Options: -H 10 -N 500 -L 0.3 -M 0.2 -V 10 
+
+=== Classifier model (full training set) ===
+
+Sigmoid Node 0
+    Inputs    Weights
+    Threshold    -0.08289562726288376
+    Node 5    -3.5304144473320873
+    Node 6    -3.0318021164808258
+    Node 7    -1.6350779887347973
+    Node 8    2.2447342231158216
+    Node 9    -1.0595763781250092
+    Node 10    0.8202993293794831
+    Node 11    -1.4569422986315377
+    Node 12    -3.1959270207374995
+    Node 13    -1.825631540293514
+    Node 14    1.8873077163309553
+Sigmoid Node 1
+    Inputs    Weights
+    Threshold    -1.9207204846986061
+    Node 5    2.449572895307727
+    Node 6    2.5528652617504872
+    Node 7    -0.5659584006052172
+    Node 8    -3.9943481731266415
+    Node 9    1.383745755713502
+    Node 10    1.1013167245702498
+    Node 11    -0.62876908270147
+    Node 12    -2.9848464748212367
+    Node 13    -1.3428986701340662
+    Node 14    0.15916367733638645
+Sigmoid Node 2
+    Inputs    Weights
+    Threshold    -0.8147408893829671
+    Node 5    2.6930657958839643
+    Node 6    -1.177832785365482
+    Node 7    -0.6526238010993083
+    Node 8    1.1477144987596481
+    Node 9    -2.4223104482698723
+    Node 10    -2.5507732390118
+    Node 11    -0.9376581307347389
+    Node 12    1.4616884129968502
+    Node 13    -2.7541437265258923
+    Node 14    -2.4862225306261165
+Sigmoid Node 3
+    Inputs    Weights
+    Threshold    -0.5858408851751784
+    Node 5    -2.3809670980859283
+    Node 6    -1.731837402683211
+    Node 7    -0.8694049947083338
+    Node 8    -1.6901546905444624
+    Node 9    2.233958559336214
+    Node 10    -2.0437773522851765
+    Node 11    -0.7543839656129053
+    Node 12    0.3381461644699191
+    Node 13    2.8951020740075712
+    Node 14    -1.9841971764387596
+Sigmoid Node 4
+    Inputs    Weights
+    Threshold    -3.3979716032850367
+    Node 5    -2.5234016559923185
+    Node 6    2.2289492272406233
+    Node 7    2.6973747967860047
+    Node 8    -0.7645824481178483
+    Node 9    -3.933136225105989
+    Node 10    0.09527955695838533
+    Node 11    2.9633059751665187
+    Node 12    1.0868321653835786
+    Node 13    0.291937709089342
+    Node 14    -0.176504186594429
+Sigmoid Node 5
+    Inputs    Weights
+    Threshold    -0.42599553543053914
+    Attrib cell_size=small    2.2069415181346588
+    Attrib cell_shape=irregular    0.022943670635884875
+    Attrib nucleus_shape=unsegmented-band    0.16041377338037358
+    Attrib nucleus_shape=unsegmented-round    1.0345129926546857
+    Attrib nucleus_shape=segmented-multilobed    0.3084266780688736
+    Attrib nucleus_shape=segmented-bilobed    0.4297307527512403
+    Attrib nucleus_shape=irregular    0.12416792299584244
+    Attrib nucleus_shape=unsegmented-indented    -0.4134556125642247
+    Attrib nuclear_cytoplasmic_ratio=high    1.7326696576575444
+    Attrib chromatin_density=loosely    -1.6947874457575909
+    Attrib cytoplasm_vacuole=yes    -1.2543924297452005
+    Attrib cytoplasm_texture=frosted    -0.6772321557283602
+    Attrib cytoplasm_colour=light blue    -0.11710477903616354
+    Attrib cytoplasm_colour=blue    -0.6363817384017039
+    Attrib cytoplasm_colour=purple blue    1.1001899655302256
+    Attrib granule_type=small    -0.5582126314011219
+    Attrib granule_type=round    1.8213596562709964
+    Attrib granule_type=coarse    -0.9439241295056359
+    Attrib granule_type=nil    0.4778288486705383
+    Attrib granule_colour=pink    -0.689249619780869
+    Attrib granule_colour=purple    -0.86602594582599
+    Attrib granule_colour=red    1.8028361130078645
+    Attrib granule_colour=nil    0.4919948251908606
+    Attrib granularity=no    0.43845938393532263
+Sigmoid Node 6
+    Inputs    Weights
+    Threshold    -0.2785461593103898
+    Attrib cell_size=small    0.16452703159233975
+    Attrib cell_shape=irregular    -0.5462505417428516
+    Attrib nucleus_shape=unsegmented-band    1.4614529786148334
+    Attrib nucleus_shape=unsegmented-round    -0.54733073660674
+    Attrib nucleus_shape=segmented-multilobed    -0.08279189433608326
+    Attrib nucleus_shape=segmented-bilobed    0.6321646544928783
+    Attrib nucleus_shape=irregular    0.1892316071608865
+    Attrib nucleus_shape=unsegmented-indented    -0.4310639159624081
+    Attrib nuclear_cytoplasmic_ratio=high    0.18919080055699342
+    Attrib chromatin_density=loosely    -0.03698842244176512
+    Attrib cytoplasm_vacuole=yes    -0.32644310145373795
+    Attrib cytoplasm_texture=frosted    -0.1517350670114694
+    Attrib cytoplasm_colour=light blue    0.912064815268463
+    Attrib cytoplasm_colour=blue    0.08479827820903171
+    Attrib cytoplasm_colour=purple blue    -0.6125480046547029
+    Attrib granule_type=small    0.8772931793819626
+    Attrib granule_type=round    1.127224756026418
+    Attrib granule_type=coarse    -1.2920403286689106
+    Attrib granule_type=nil    -0.15232478476046693
+    Attrib granule_colour=pink    0.5626287548393958
+    Attrib granule_colour=purple    -0.8888442798240344
+    Attrib granule_colour=red    1.1295415582530763
+    Attrib granule_colour=nil    -0.1309991534037332
+    Attrib granularity=no    -0.16109229727996643
+Sigmoid Node 7
+    Inputs    Weights
+    Threshold    -0.3114762715774943
+    Attrib cell_size=small    -0.01829352947774785
+    Attrib cell_shape=irregular    -0.24627934195799553
+    Attrib nucleus_shape=unsegmented-band    1.1413106429714133
+    Attrib nucleus_shape=unsegmented-round    -0.521599431621144
+    Attrib nucleus_shape=segmented-multilobed    -0.2947425639268892
+    Attrib nucleus_shape=segmented-bilobed    0.5553471839770937
+    Attrib nucleus_shape=irregular    0.3568440600307689
+    Attrib nucleus_shape=unsegmented-indented    -0.25520519353080207
+    Attrib nuclear_cytoplasmic_ratio=high    0.2053023663169009
+    Attrib chromatin_density=loosely    0.19823204275990833
+    Attrib cytoplasm_vacuole=yes    0.11648684615748894
+    Attrib cytoplasm_texture=frosted    -0.17630914827515867
+    Attrib cytoplasm_colour=light blue    0.43176836940835117
+    Attrib cytoplasm_colour=blue    0.09068579000568479
+    Attrib cytoplasm_colour=purple blue    -0.1498338921519917
+    Attrib granule_type=small    1.5068368304506434
+    Attrib granule_type=round    -0.18063163938105434
+    Attrib granule_type=coarse    -0.7479417851014853
+    Attrib granule_type=nil    0.05358341350846815
+    Attrib granule_colour=pink    1.1681887823715977
+    Attrib granule_colour=purple    -0.47152756185475037
+    Attrib granule_colour=red    -0.21080035866254412
+    Attrib granule_colour=nil    0.00944626572065308
+    Attrib granularity=no    -0.020363155260139612
+Sigmoid Node 8
+    Inputs    Weights
+    Threshold    -0.1856270465123309
+    Attrib cell_size=small    1.9426301490849236
+    Attrib cell_shape=irregular    -0.0011033528783701383
+    Attrib nucleus_shape=unsegmented-band    0.1769517938568854
+    Attrib nucleus_shape=unsegmented-round    0.4601684913098098
+    Attrib nucleus_shape=segmented-multilobed    0.1934227653275769
+    Attrib nucleus_shape=segmented-bilobed    -0.15849465062001433
+    Attrib nucleus_shape=irregular    0.16131660472777046
+    Attrib nucleus_shape=unsegmented-indented    -0.26652265405872577
+    Attrib nuclear_cytoplasmic_ratio=high    0.7745107753943727
+    Attrib chromatin_density=loosely    -1.3185933608263787
+    Attrib cytoplasm_vacuole=yes    -1.1088482333638159
+    Attrib cytoplasm_texture=frosted    -0.556742411271569
+    Attrib cytoplasm_colour=light blue    0.0790319520584635
+    Attrib cytoplasm_colour=blue    -0.22829942700970432
+    Attrib cytoplasm_colour=purple blue    0.3450971911183737
+    Attrib granule_type=small    0.4366854912843109
+    Attrib granule_type=round    -1.2670427330603322
+    Attrib granule_type=coarse    1.1192114018388115
+    Attrib granule_type=nil    0.0903803439536836
+    Attrib granule_colour=pink    0.4778767530626327
+    Attrib granule_colour=purple    1.1246180642665466
+    Attrib granule_colour=red    -1.3071040167265353
+    Attrib granule_colour=nil    0.027010030601352812
+    Attrib granularity=no    0.01242918937762043
+Sigmoid Node 9
+    Inputs    Weights
+    Threshold    0.24872740104150662
+    Attrib cell_size=small    -1.7091494287991675
+    Attrib cell_shape=irregular    0.4741366608338694
+    Attrib nucleus_shape=unsegmented-band    -0.9065263973320002
+    Attrib nucleus_shape=unsegmented-round    -0.6937931919227966
+    Attrib nucleus_shape=segmented-multilobed    -0.06756359275349626
+    Attrib nucleus_shape=segmented-bilobed    -0.4277641480145183
+    Attrib nucleus_shape=irregular    -0.18368533862234004
+    Attrib nucleus_shape=unsegmented-indented    1.3021294795283662
+    Attrib nuclear_cytoplasmic_ratio=high    -2.1608965020526067
+    Attrib chromatin_density=loosely    1.7491017071056534
+    Attrib cytoplasm_vacuole=yes    1.223305053911533
+    Attrib cytoplasm_texture=frosted    1.3855602699197622
+    Attrib cytoplasm_colour=light blue    -0.8475659409699315
+    Attrib cytoplasm_colour=blue    -0.11541171738877498
+    Attrib cytoplasm_colour=purple blue    0.6748452242013437
+    Attrib granule_type=small    -1.1281658257878666
+    Attrib granule_type=round    1.2949492771549256
+    Attrib granule_type=coarse    -0.22142760426283867
+    Attrib granule_type=nil    -0.4102015114050521
+    Attrib granule_colour=pink    -0.6511696240997451
+    Attrib granule_colour=purple    -0.7670351003860494
+    Attrib granule_colour=red    1.2538395121875756
+    Attrib granule_colour=nil    -0.4091695279905465
+    Attrib granularity=no    -0.3678393976326446
+Sigmoid Node 10
+    Inputs    Weights
+    Threshold    -0.09749614798868739
+    Attrib cell_size=small    -0.06761642790692464
+    Attrib cell_shape=irregular    -0.39075982082225186
+    Attrib nucleus_shape=unsegmented-band    0.5420502165342203
+    Attrib nucleus_shape=unsegmented-round    -0.19621159031694002
+    Attrib nucleus_shape=segmented-multilobed    0.2352831708112738
+    Attrib nucleus_shape=segmented-bilobed    0.3193402444003823
+    Attrib nucleus_shape=irregular    -0.20107126619402893
+    Attrib nucleus_shape=unsegmented-indented    -0.41674042735050765
+    Attrib nuclear_cytoplasmic_ratio=high    -0.17929676899772393
+    Attrib chromatin_density=loosely    -0.17607878205299507
+    Attrib cytoplasm_vacuole=yes    -0.3853671574895906
+    Attrib cytoplasm_texture=frosted    -0.3096103243759394
+    Attrib cytoplasm_colour=light blue    0.7699479921228571
+    Attrib cytoplasm_colour=blue    -0.1596208789663278
+    Attrib cytoplasm_colour=purple blue    -0.4557464467872022
+    Attrib granule_type=small    0.014018252845759827
+    Attrib granule_type=round    0.6119593956770676
+    Attrib granule_type=coarse    0.24029560412592466
+    Attrib granule_type=nil    -0.6470643032570148
+    Attrib granule_colour=pink    -0.031847422512754166
+    Attrib granule_colour=purple    0.213447831610342
+    Attrib granule_colour=red    0.5565921372246899
+    Attrib granule_colour=nil    -0.6864679099364064
+    Attrib granularity=no    -0.6973021381625755
+Sigmoid Node 11
+    Inputs    Weights
+    Threshold    -0.26144109173721763
+    Attrib cell_size=small    -0.11804655527435577
+    Attrib cell_shape=irregular    -0.19924797440034447
+    Attrib nucleus_shape=unsegmented-band    1.1463177368706399
+    Attrib nucleus_shape=unsegmented-round    -0.6500286742969928
+    Attrib nucleus_shape=segmented-multilobed    -0.3323342554558862
+    Attrib nucleus_shape=segmented-bilobed    0.5291454013828966
+    Attrib nucleus_shape=irregular    0.46222494745783665
+    Attrib nucleus_shape=unsegmented-indented    -0.09536842606097705
+    Attrib nuclear_cytoplasmic_ratio=high    0.08172877385718796
+    Attrib chromatin_density=loosely    0.35163303508772237
+    Attrib cytoplasm_vacuole=yes    0.2641794890191115
+    Attrib cytoplasm_texture=frosted    -0.19149375606227073
+    Attrib cytoplasm_colour=light blue    0.35241224732257925
+    Attrib cytoplasm_colour=blue    -0.014274334758297745
+    Attrib cytoplasm_colour=purple blue    -0.08285397382155113
+    Attrib granule_type=small    1.6311375807021453
+    Attrib granule_type=round    -0.2939538604054644
+    Attrib granule_type=coarse    -0.7618740970444748
+    Attrib granule_type=nil    -0.0362543462352269
+    Attrib granule_colour=pink    1.3041220568197736
+    Attrib granule_colour=purple    -0.47314790471355367
+    Attrib granule_colour=red    -0.34626926539958264
+    Attrib granule_colour=nil    -0.0536759293274017
+    Attrib granularity=no    -0.1067500747701607
+Sigmoid Node 12
+    Inputs    Weights
+    Threshold    0.1408228852431061
+    Attrib cell_size=small    0.4957143716708416
+    Attrib cell_shape=irregular    -0.05420762219192777
+    Attrib nucleus_shape=unsegmented-band    0.5762748758809368
+    Attrib nucleus_shape=unsegmented-round    -0.2566353927314866
+    Attrib nucleus_shape=segmented-multilobed    -0.7412687277707132
+    Attrib nucleus_shape=segmented-bilobed    -0.06833230216671056
+    Attrib nucleus_shape=irregular    0.2619930948589386
+    Attrib nucleus_shape=unsegmented-indented    -0.06135223832631438
+    Attrib nuclear_cytoplasmic_ratio=high    0.24423690158830108
+    Attrib chromatin_density=loosely    0.034139933726119766
+    Attrib cytoplasm_vacuole=yes    0.10356255856327953
+    Attrib cytoplasm_texture=frosted    0.03772671924379258
+    Attrib cytoplasm_colour=light blue    -0.25503999020645507
+    Attrib cytoplasm_colour=blue    0.12962056924371007
+    Attrib cytoplasm_colour=purple blue    0.04913085421366432
+    Attrib granule_type=small    1.3440699937689427
+    Attrib granule_type=round    -0.9492364051909531
+    Attrib granule_type=coarse    -1.1372225952347652
+    Attrib granule_type=nil    0.46479952040999734
+    Attrib granule_colour=pink    0.9240243271577888
+    Attrib granule_colour=purple    -0.7466472066201237
+    Attrib granule_colour=red    -0.9535544589008974
+    Attrib granule_colour=nil    0.5053235363250468
+    Attrib granularity=no    0.5484398699496031
+Sigmoid Node 13
+    Inputs    Weights
+    Threshold    0.23554174279930934
+    Attrib cell_size=small    -3.5077558044401003
+    Attrib cell_shape=irregular    -1.5720648627945921
+    Attrib nucleus_shape=unsegmented-band    0.42339610306939435
+    Attrib nucleus_shape=unsegmented-round    -1.744723029593026
+    Attrib nucleus_shape=segmented-multilobed    -0.5016414196765495
+    Attrib nucleus_shape=segmented-bilobed    -0.2299804607542933
+    Attrib nucleus_shape=irregular    -0.17254400242662224
+    Attrib nucleus_shape=unsegmented-indented    1.3366708297613006
+    Attrib nuclear_cytoplasmic_ratio=high    -0.20849642852272174
+    Attrib chromatin_density=loosely    1.429425111738031
+    Attrib cytoplasm_vacuole=yes    2.2245726394835477
+    Attrib cytoplasm_texture=frosted    1.8535398366732418
+    Attrib cytoplasm_colour=light blue    -0.21942516692782224
+    Attrib cytoplasm_colour=blue    0.24231753504630807
+    Attrib cytoplasm_colour=purple blue    -0.2612866706524042
+    Attrib granule_type=small    0.9452873360507813
+    Attrib granule_type=round    -0.7211481059534426
+    Attrib granule_type=coarse    -1.054426329423332
+    Attrib granule_type=nil    0.2716905040381342
+    Attrib granule_colour=pink    0.8610986787742959
+    Attrib granule_colour=purple    -1.009645195635213
+    Attrib granule_colour=red    -0.7036227253761798
+    Attrib granule_colour=nil    0.3393041184342662
+    Attrib granularity=no    0.26217164628448675
+Sigmoid Node 14
+    Inputs    Weights
+    Threshold    -0.14032516689041602
+    Attrib cell_size=small    -0.08880685686299276
+    Attrib cell_shape=irregular    -0.3471069588416572
+    Attrib nucleus_shape=unsegmented-band    0.46042306617486756
+    Attrib nucleus_shape=unsegmented-round    -0.21788185907937072
+    Attrib nucleus_shape=segmented-multilobed    0.25629701960366136
+    Attrib nucleus_shape=segmented-bilobed    0.27931968894209247
+    Attrib nucleus_shape=irregular    -0.1230986528833325
+    Attrib nucleus_shape=unsegmented-indented    -0.3474320422786375
+    Attrib nuclear_cytoplasmic_ratio=high    -0.1565334078519859
+    Attrib chromatin_density=loosely    -0.15530745188185907
+    Attrib cytoplasm_vacuole=yes    -0.34066917008317393
+    Attrib cytoplasm_texture=frosted    -0.34161308289235476
+    Attrib cytoplasm_colour=light blue    0.6498229979620169
+    Attrib cytoplasm_colour=blue    -0.13863747626016618
+    Attrib cytoplasm_colour=purple blue    -0.4247210608909895
+    Attrib granule_type=small    0.020345588233760554
+    Attrib granule_type=round    0.2615881415964556
+    Attrib granule_type=coarse    0.5551606881932422
+    Attrib granule_type=nil    -0.6763219691378817
+    Attrib granule_colour=pink    0.03566897015659937
+    Attrib granule_colour=purple    0.47014067096233775
+    Attrib granule_colour=red    0.26506347287479565
+    Attrib granule_colour=nil    -0.7139840683049994
+    Attrib granularity=no    -0.6863313394783026
+Class Basophil
+    Input
+    Node 0
+Class Eosinophil
+    Input
+    Node 1
+Class Lymphocyte
+    Input
+    Node 2
+Class Monocyte
+    Input
+    Node 3
+Class Neutrophil
+    Input
+    Node 4
+
+
+Time taken to build model: 1.21 seconds
+
+Time taken to test model on training data: 0.07 seconds
+
+=== Error on training data ===
+
+Correctly Classified Instances        6121               99.2219 %
+Incorrectly Classified Instances        48                0.7781 %
+Kappa statistic                          0.9897
+Mean absolute error                      0.0112
+Root mean squared error                  0.0519
+Relative absolute error                  3.711  %
+Root relative squared error             13.3409 %
+Total Number of Instances             6169     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.999    0.001    0.996      0.999    0.997      0.997    1.000     1.000     Basophil
+                 1.000    0.000    1.000      1.000    1.000      1.000    1.000     1.000     Eosinophil
+                 0.981    0.006    0.959      0.981    0.970      0.966    0.999     0.992     Lymphocyte
+                 0.963    0.002    0.984      0.963    0.973      0.969    0.999     0.995     Monocyte
+                 0.999    0.000    0.999      0.999    0.999      0.999    1.000     1.000     Neutrophil
+Weighted Avg.    0.992    0.001    0.992      0.992    0.992      0.991    1.000     0.998     
+
+
+=== Confusion Matrix ===
+
+    a    b    c    d    e   <-- classified as
+  743    0    0    0    1 |    a = Basophil
+    0 1876    0    0    0 |    b = Eosinophil
+    1    0  722   13    0 |    c = Lymphocyte
+    0    0   31  798    0 |    d = Monocyte
+    2    0    0    0 1982 |    e = Neutrophil
+
+Time taken to test model on test data: 0.02 seconds
+
+=== Error on test data ===
+
+Correctly Classified Instances        3067               98.9674 %
+Incorrectly Classified Instances        32                1.0326 %
+Kappa statistic                          0.9864
+Mean absolute error                      0.012 
+Root mean squared error                  0.0595
+Relative absolute error                  3.954  %
+Root relative squared error             15.3013 %
+Total Number of Instances             3099     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.994    0.000    0.997      0.994    0.996      0.995    1.000     1.000     Basophil
+                 1.000    0.000    1.000      1.000    1.000      1.000    1.000     1.000     Eosinophil
+                 0.965    0.006    0.954      0.965    0.959      0.954    0.999     0.989     Lymphocyte
+                 0.964    0.004    0.975      0.964    0.969      0.964    0.999     0.994     Monocyte
+                 0.999    0.001    0.997      0.999    0.998      0.997    1.000     1.000     Neutrophil
+Weighted Avg.    0.990    0.002    0.990      0.990    0.990      0.988    1.000     0.998     
+
+
+=== Confusion Matrix ===
+
+    a    b    c    d    e   <-- classified as
+  347    0    0    0    2 |    a = Basophil
+    0  927    0    0    0 |    b = Eosinophil
+    1    0  354   11    1 |    c = Lymphocyte
+    0    0   16  429    0 |    d = Monocyte
+    0    0    1    0 1010 |    e = Neutrophil
+

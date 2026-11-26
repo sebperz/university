@@ -1,0 +1,4 @@
+model,n_seeds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,kappa_mean
+Naive Bayes,10,98.8415,0.0187,0.9825,0.0003,0.9847
+J48,10,98.8762,0.019,0.983,0.0003,0.9851
+MLP,2,98.9721,0.0197,0.9847,0.0004,0.9864

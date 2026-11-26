@@ -1,0 +1,2 @@
+model_a,model_b,mean_diff_pp,diff_ci_low_pp,diff_ci_high_pp,t_stat,t_p,wilcoxon_stat,wilcoxon_p
+Naive Bayes,J48,-0.0347,-0.0572,-0.0121,-3.4772,0.007,4.5,0.0156

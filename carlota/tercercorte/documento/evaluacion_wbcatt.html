@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluación robusta de un clasificador morfológico de leucocitos</title>
+  <link rel="stylesheet" href="documento.css">
+</head>
+<body>
+<main class="doc">
+
+  <section class="cover">
+    <div class="eyebrow">Análisis de datos y aprendizaje automático</div>
+    <h1>Evaluación robusta de un clasificador morfológico de leucocitos</h1>
+    <p class="subtitle">Comparación de Naive Bayes, J48 y perceptrón multicapa sobre el dataset WBCAtt</p>
+    <div class="meta">
+      <p>Autor: [Nombre del estudiante]</p>
+      <p>Curso: [Nombre del curso]</p>
+      <p>Fecha: 26 de noviembre de 2026</p>
+      <p>Herramientas: Weka 3.8.7, Python 3, WBCAtt</p>
+    </div>
+  </section>
+
+  <section class="abstract">
+    <h2>Resumen</h2>
+    <p>Este trabajo evalúa si once atributos morfológicos de células sanguíneas permiten clasificar cinco tipos de leucocitos y compara tres técnicas de aprendizaje automático. Se usó WBCAtt, un conjunto de 10,298 células anotadas por expertos del Hospital Clínic de Barcelona. Se entrenaron Naive Bayes, J48 y un perceptrón multicapa. La evaluación combinó validación cruzada estratificada sobre 7,199 células, un holdout de 3,099 células, intervalos de confianza por bootstrap y pruebas de McNemar. Los tres modelos alcanzaron entre 98.77% y 98.84% de accuracy en el holdout, sin diferencias estadísticamente significativas. J48 ofrece el mejor equilibrio entre rendimiento e interpretabilidad. La confusión principal es linfocito contra monocito. El dataset es altamente separable por construcción, así que el resultado debe leerse como una validación de la representación morfológica, no como una herramienta diagnóstica.</p>
+    <p class="keywords">Palabras clave: leucocitos, morfología celular, Naive Bayes, J48, perceptrón multicapa, evaluación robusta, WBCAtt.</p>
+  </section>
+
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <p><a href="#introduccion">1. Introducción</a></p>
+    <p><a href="#marco">2. Marco teórico</a></p>
+    <p><a href="#dataset">3. Dataset y análisis exploratorio</a></p>
+    <p><a href="#metodologia">4. Metodología</a></p>
+    <p><a href="#resultados">5. Resultados</a></p>
+    <p><a href="#discusion">6. Discusión</a></p>
+    <p><a href="#conclusiones">7. Conclusiones</a></p>
+    <p><a href="#referencias">8. Referencias</a></p>
+    <p><a href="#anexos">Anexos</a></p>
+  </nav>
+
+  <section id="introduccion">
+    <h2>1. Introducción</h2>
+    <p>El hemograma diferencial clasifica los leucocitos en neutrófilos, eosinófilos, basófilos, linfocitos y monocitos. La morfología de cada célula, el tamaño, la forma del núcleo, la relación núcleo/citoplasma, la cromatina y los gránulos aportan información sobre su linaje y su estado de maduración. Un patólogo entrenado puede distinguir estas poblaciones con relativa facilidad en una extensión de sangre periférica, pero el proceso es manual, lento y sensible a la variabilidad entre observadores.</p>
+    <p>El aprendizaje automático ofrece una alternativa para automatizar parte de esa clasificación. Sin embargo, un accuracy alto no basta para afirmar que un modelo es útil. Las clases pueden estar desbalanceadas, los errores pueden tener costos distintos y las diferencias entre modelos pueden ser producto del azar. Una evaluación robusta necesita separar el rendimiento global del rendimiento por clase, medir la variabilidad entre particiones y comparar los modelos en las mismas condiciones.</p>
+    <p>Este documento usa WBCAtt, un dataset público de atributos morfológicos de leucocitos, para responder cuatro preguntas:</p>
+    <ol>
+      <li>¿Los once atributos morfológicos permiten clasificar los cinco tipos de leucocitos con alto rendimiento?</li>
+      <li>¿Existen diferencias estadísticamente significativas entre Naive Bayes, J48 y un perceptrón multicapa?</li>
+      <li>¿Qué errores persisten y qué atributos morfológicos los explican?</li>
+      <li>¿Qué limitaciones tiene esta evaluación y qué se necesitaría para una aplicación clínica?</li>
+    </ol>
+    <p>La contribución principal es una evaluación comparativa con validación cruzada repetida, holdout independiente, intervalos de confianza y pruebas estadísticas. El resultado no es un ganador absoluto. Es una caracterización del límite entre modelos y de la dificultad intrínseca de la frontera linfocito-monocito.</p>
+  </section>
+
+  <section id="marco">
+    <h2>2. Marco teórico</h2>
+
+    <h3>2.1 Naive Bayes</h3>
+    <p>Naive Bayes es un clasificador probabilístico basado en el teorema de Bayes. Para una instancia descrita por atributos <em>x</em><sub>1</sub>, ..., <em>x</em><sub>n</sub>, calcula la probabilidad posterior de cada clase <em>C</em> y elige la clase con mayor probabilidad.</p>
+    <div class="formula">P(C | x<sub>1</sub>, ..., x<sub>n</sub>) ∝ P(C) × ∏ P(x<sub>i</sub> | C)</div>
+    <p>La aproximación "naive" está en suponer que los atributos son condicionalmente independientes dada la clase. Esa suposición casi nunca se cumple en datos reales, pero el modelo suele funcionar bien como línea base. Con atributos nominales, las probabilidades condicionales se estiman contando frecuencias y aplicando suavizado de Laplace para evitar probabilidades cero. Sus ventajas son la velocidad, la simplicidad y la facilidad para interpretar las probabilidades por clase. Su límite principal es que no modela interacciones entre atributos correlacionados.</p>
+
+    <h3>2.2 J48 y los árboles de decisión</h3>
+    <p>J48 es la implementación de Weka del algoritmo C4.5. Construye un árbol mediante particiones recursivas. En cada nodo elige el atributo que produce la mayor ganancia de información, o la menor impureza, y divide el conjunto de datos. Al final poda las ramas que no mejoran la generalización.</p>
+    <p>La ventaja principal es la interpretabilidad. El modelo se puede leer como una serie de reglas del tipo "si la granularidad es positiva y el tipo de gránulo es redondo, entonces eosinófilo". Esa transparencia es valiosa en un dominio donde las decisiones deben justificarse. Sus límites son la inestabilidad ante pequeños cambios en los datos, la tendencia a sobreajustar si no se poda y la dificultad para representar fronteras diagonales entre clases.</p>
+
+    <h3>2.3 Perceptrón multicapa</h3>
+    <p>El perceptrón multicapa es una red neuronal feedforward con una o más capas ocultas. Cada neurona combina sus entradas con pesos, suma un sesgo y aplica una función de activación no lineal. El entrenamiento ajusta los pesos mediante retropropagación y descenso de gradiente.</p>
+    <p>El modelo puede aproximar funciones no lineales y capturar interacciones que Naive Bayes y un árbol individual no representan. Para usarlo con atributos nominales hay que codificarlos en variables binarias y normalizar las entradas. Sus límites son la opacidad, la sensibilidad a la inicialización y a los hiperparámetros, y el costo computacional. En este trabajo se usó una capa oculta con tamaño automático, 500 épocas, tasa de aprendizaje 0.3 y momentum 0.2.</p>
+
+    <h3>2.4 Evaluación de modelos</h3>
+    <p>La accuracy mide la proporción de aciertos, pero puede engañar cuando las clases están desbalanceadas. Por eso se reportan también el kappa de Cohen, la macro-F1 y la F1 ponderada. El kappa corrige el acuerdo por azar. La macro-F1 promedia la F1 de las cinco clases y trata a todas por igual. La F1 ponderada asigna más peso a las clases con más instancias.</p>
+    <p>La validación cruzada estratificada divide los datos en <em>k</em> folds que conservan la proporción de clases. Cada fold se usa una vez como prueba y el resto como entrenamiento. Repetir la validación con varias semillas permite medir la variabilidad de la estimación. El holdout final se reserva para una sola evaluación y no debe usarse para ajustar hiperparámetros.</p>
+    <p>Para comparar modelos se usan pruebas pareadas. La prueba t de Student compara las medias de dos modelos evaluados en las mismas particiones. La prueba de Wilcoxon es una alternativa no paramétrica. Para el holdout, la prueba exacta de McNemar compara los casos en los que un modelo acierta y el otro falla. Los intervalos de confianza por bootstrap dan una idea de la incertidumbre del accuracy.</p>
+  </section>
+
+  <section id="dataset">
+    <h2>3. Dataset y análisis exploratorio</h2>
+
+    <h3>3.1 Origen</h3>
+    <p>WBCAtt es un conjunto de anotaciones morfológicas sobre imágenes de células sanguíneas periféricas. Fue publicado en NeurIPS 2023 por Tsutsui, Pang y Wen. Las imágenes provienen del PBC dataset, recolectado en el Hospital Clínic de Barcelona con un analizador CellaVision DM96 y tinción May-Grünwald-Giemsa. WBCAtt contiene 10,298 células normales, cada una descrita con once atributos morfológicos y una etiqueta con el tipo celular.</p>
+    <p>El dataset original incluye ocho tipos de células. Para este trabajo se usaron las cinco poblaciones de leucocitos con atributos morfológicos completos: basófilo, eosinófilo, linfocito, monocito y neutrófilo. Las imágenes no se usaron directamente. El modelo trabaja con los atributos tabulares.</p>
+
+    <h3 style="page-break-before: always;">3.2 Variables</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Atributos morfológicos de WBCAtt. Todos son nominales.</caption>
+        <thead>
+          <tr><th>Atributo</th><th>Valores posibles</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>cell_size</td><td>big, small</td></tr>
+          <tr><td>cell_shape</td><td>round, irregular</td></tr>
+          <tr><td>nucleus_shape</td><td>unsegmented-band, unsegmented-round, segmented-multilobed, segmented-bilobed, irregular, unsegmented-indented</td></tr>
+          <tr><td>nuclear_cytoplasmic_ratio</td><td>low, high</td></tr>
+          <tr><td>chromatin_density</td><td>densely, loosely</td></tr>
+          <tr><td>cytoplasm_vacuole</td><td>no, yes</td></tr>
+          <tr><td>cytoplasm_texture</td><td>clear, frosted</td></tr>
+          <tr><td>cytoplasm_colour</td><td>light blue, blue, purple blue</td></tr>
+          <tr><td>granule_type</td><td>small, round, coarse, nil</td></tr>
+          <tr><td>granule_colour</td><td>pink, purple, red, nil</td></tr>
+          <tr><td>granularity</td><td>yes, no</td></tr>
+          <tr><td>label</td><td>Basophil, Eosinophil, Lymphocyte, Monocyte, Neutrophil</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.3 Distribución de clases</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Distribución de clases por partición. La clase mayoritaria es neutrófilo.</caption>
+        <thead>
+          <tr><th>Partición</th><th>Basófilo</th><th>Eosinófilo</th><th>Linfocito</th><th>Monocito</th><th>Neutrófilo</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Train</td><td>744</td><td>1,876</td><td>736</td><td>829</td><td>1,984</td><td>6,169</td></tr>
+          <tr><td>Validación</td><td>125</td><td>314</td><td>111</td><td>146</td><td>334</td><td>1,030</td></tr>
+          <tr><td>Train + val</td><td>869</td><td>2,190</td><td>847</td><td>975</td><td>2,318</td><td>7,199</td></tr>
+          <tr><td>Test</td><td>349</td><td>927</td><td>367</td><td>445</td><td>1,011</td><td>3,099</td></tr>
+          <tr><td>Total</td><td>1,218</td><td>3,117</td><td>1,214</td><td>1,420</td><td>3,329</td><td>10,298</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La distribución no es extrema, pero está desbalanceada. Neutrófilos y eosinófilos concentran cerca del 63% de las células. Un clasificador trivial que prediga siempre neutrófilo alcanza 32.2% de accuracy y kappa cero, como se confirmó con ZeroR. Por eso el accuracy por sí solo no sirve para comparar modelos.</p>
+
+    <h3>3.4 Calidad de los datos</h3>
+    <p>Los once atributos y la etiqueta están completos. No hay valores vacíos en los 10,298 registros. Todas las variables son nominales y todas las categorías observadas coinciden con las definidas en el dataset. Los identificadores de imagen y las rutas se eliminaron antes del modelado para evitar filtración de información. La única limpieza necesaria fue unir los tres archivos y conservar la columna de partición.</p>
+
+    <h3>3.5 Asociación entre atributos y clase</h3>
+    <p>Para medir la fuerza de asociación entre cada atributo y la clase se usó la V de Cramér. El valor va de 0 a 1. Un valor cercano a 1 indica una asociación casi determinista.</p>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>V de Cramér entre cada atributo morfológico y el tipo de leucocito, calculada sobre las 10,298 células.</caption>
+        <thead>
+          <tr><th>Atributo</th><th>V de Cramér</th><th>Lectura</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>granularity</td><td>0.998</td><td>Separa granulocitos de agranulocitos</td></tr>
+          <tr><td>granule_type</td><td>0.997</td><td>Distingue neutrófilo, eosinófilo y basófilo</td></tr>
+          <tr><td>granule_colour</td><td>0.984</td><td>Refuerza la distinción entre granulocitos</td></tr>
+          <tr><td>nuclear_cytoplasmic_ratio</td><td>0.912</td><td>Separa linfocitos de monocitos</td></tr>
+          <tr><td>cytoplasm_texture</td><td>0.862</td><td>Aporta información sobre el citoplasma</td></tr>
+          <tr><td>chromatin_density</td><td>0.709</td><td>Distingue estados de maduración</td></tr>
+          <tr><td>nucleus_shape</td><td>0.691</td><td>Distingue segmentados de no segmentados</td></tr>
+          <tr><td>cytoplasm_colour</td><td>0.686</td><td>Apoya la distinción de linajes</td></tr>
+          <tr><td>cytoplasm_vacuole</td><td>0.580</td><td>Más frecuente en monocitos</td></tr>
+          <tr><td>cell_size</td><td>0.493</td><td>Distingue células grandes y pequeñas</td></tr>
+          <tr><td>cell_shape</td><td>0.370</td><td>La asociación más débil</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Los valores son altos. La granularidad, el tipo de gránulo y el color del gránulo tienen asociaciones cercanas a 1. Eso explica por qué los tres modelos alcanzan accuracy cercano a 99%. También anticipa una limitación importante: el dataset es casi determinista para estos atributos, así que la comparación mide la calidad de la representación morfológica, no la dificultad de una clasificación desde píxeles.</p>
+
+    <h3>3.6 Perfil morfológico por clase</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Perfil morfológico típico de las cinco clases, según la descripción de WBCAtt.</caption>
+        <thead>
+          <tr><th>Clase</th><th>Núcleo</th><th>Relación N/C</th><th>Gránulos</th><th>Tamaño</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Basófilo</td><td>Segmentado</td><td>Baja</td><td>Gruesos, púrpura</td><td>Pequeño</td></tr>
+          <tr><td>Eosinófilo</td><td>Segmentado</td><td>Baja</td><td>Redondos, rojos</td><td>Grande</td></tr>
+          <tr><td>Linfocito</td><td>No segmentado</td><td>Alta</td><td>Sin gránulos prominentes</td><td>Pequeño</td></tr>
+          <tr><td>Monocito</td><td>No segmentado</td><td>Baja</td><td>Sin gránulos prominentes</td><td>Grande</td></tr>
+          <tr><td>Neutrófilo</td><td>Segmentado</td><td>Baja</td><td>Finos, rosados</td><td>Grande</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.7 Particiones y riesgo de filtración</h3>
+    <p>El dataset trae tres archivos: 6,169 células para entrenamiento, 1,030 para validación y 3,099 para prueba. Para la validación cruzada se unieron entrenamiento y validación, lo que da 7,199 células. El test se mantuvo separado y se usó una sola vez.</p>
+    <p>La partición es por célula, no por paciente. El archivo no incluye un identificador de paciente o de frotis. Si varias células del mismo paciente caen en entrenamiento y prueba, el modelo puede aprender características de tinción o de preparación específicas de ese paciente. Eso puede inflar el rendimiento. Es una limitación de validez externa que el dataset no permite corregir sin acceso a los metadatos originales.</p>
+  </section>
+
+  <section id="metodologia">
+    <h2>4. Metodología</h2>
+
+    <h3>4.1 Preprocesamiento</h3>
+    <p>Se usaron los once atributos morfológicos como predictores y la columna <code>label</code> como clase. Se eliminaron <code>img_name</code> y <code>path</code>. No se imputaron valores porque no había faltantes. Para el perceptrón multicapa, Weka convirtió los atributos nominales a variables binarias y normalizó las entradas. Naive Bayes y J48 trabajaron directamente con las categorías.</p>
+
+    <h3>4.2 Modelos y configuraciones</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Configuración de los modelos en Weka 3.8.7.</caption>
+        <thead>
+          <tr><th>Modelo</th><th>Clase de Weka</th><th>Configuración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Naive Bayes</td><td>weka.classifiers.bayes.NaiveBayes</td><td>Valores por defecto</td></tr>
+          <tr><td>J48</td><td>weka.classifiers.trees.J48</td><td>confidenceFactor = 0.25, minNumObj = 2, poda activada</td></tr>
+          <tr><td>MLP</td><td>weka.classifiers.functions.MultilayerPerceptron</td><td>-L 0.3 -M 0.2 -N 500 -V 0 -S 0 -E 20 -H a</td></tr>
+          <tr><td>ZeroR</td><td>weka.classifiers.rules.ZeroR</td><td>Baseline de la clase mayoritaria</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3 Protocolo de evaluación</h3>
+    <p>La evaluación tiene dos capas. Primero, validación cruzada estratificada de 10 folds sobre las 7,199 células de entrenamiento más validación. Para Naive Bayes y J48 se repitió el proceso con diez semillas distintas. Para el MLP se completaron dos repeticiones por costo computacional. La corrida única del MLP reportada en los resultados iniciales coincide con una de esas repeticiones, 98.986%. Segundo, un holdout final de 3,099 células que no participó en el entrenamiento ni en el ajuste.</p>
+    <p>Se reportan accuracy, kappa de Cohen, macro-F1, F1 ponderada, precisión, recall y F1 por clase, además de la matriz de confusión. Para el holdout se calcularon intervalos de confianza del 95% por bootstrap con 10,000 remuestreos. La comparación entre Naive Bayes y J48 en validación cruzada usó una prueba t pareada y una prueba de Wilcoxon sobre las diez semillas. La comparación entre los tres modelos en el holdout usó la prueba exacta de McNemar y un bootstrap pareado de la diferencia de accuracy.</p>
+
+    <h3>4.4 Reproducibilidad</h3>
+    <p>Los experimentos se ejecutaron con Weka 3.8.7 desde línea de comandos. Los archivos de entrenamiento y prueba están en <code>dataset/wbcatt/</code>. Las predicciones del holdout y los resultados agregados están en <code>dataset/wbcatt/results/</code>. Los comandos y las configuraciones completas aparecen en el Anexo C.</p>
+  </section>
+
+  <section id="resultados">
+    <h2>5. Resultados</h2>
+
+    <h3>5.1 Validación cruzada repetida</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Validación cruzada estratificada de 10 folds sobre 7,199 células. Media y desviación estándar entre semillas.</caption>
+        <thead>
+          <tr><th>Modelo</th><th>Repeticiones</th><th>Accuracy media</th><th>DE</th><th>Macro-F1</th><th>Kappa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Naive Bayes</td><td>10</td><td>98.8415%</td><td>0.0187</td><td>0.9825</td><td>0.9847</td></tr>
+          <tr><td>J48</td><td>10</td><td>98.8762%</td><td>0.0190</td><td>0.9830</td><td>0.9851</td></tr>
+          <tr><td>MLP</td><td>2</td><td>98.9721%</td><td>0.0197</td><td>0.9847</td><td>0.9864</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Las tres medias están separadas por menos de 0.14 puntos porcentuales. La diferencia entre Naive Bayes y J48 es de 0.0347 puntos a favor de J48, con un intervalo de confianza del 95% de 0.0121 a 0.0572 puntos. La prueba t pareada da p = 0.0070 y la prueba de Wilcoxon da p = 0.0156. La diferencia es estadísticamente significativa, pero equivale a aproximadamente 2.5 células de 7,199. El tamaño del efecto es irrelevante en la práctica.</p>
+
+    <h3>5.2 Holdout final</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Evaluación final sobre 3,099 células que no se usaron para entrenar ni ajustar. Intervalos de confianza del 95% por bootstrap.</caption>
+        <thead>
+          <tr><th>Modelo</th><th>Accuracy</th><th>IC 95%</th><th>Kappa</th><th>Macro-F1</th><th>F1 ponderada</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Naive Bayes</td><td>98.8061%</td><td>98.4188 a 99.1610</td><td>0.9842</td><td>0.9820</td><td>0.9881</td></tr>
+          <tr><td>J48</td><td>98.7738%</td><td>98.3543 a 99.1288</td><td>0.9838</td><td>0.9816</td><td>0.9877</td></tr>
+          <tr><td>MLP</td><td>98.8383%</td><td>98.4511 a 99.1933</td><td>0.9846</td><td>0.9826</td><td>0.9884</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Los intervalos de confianza se solapan casi por completo. La diferencia máxima es de 0.0645 puntos entre J48 y el MLP, equivalente a dos células de 3,099. En el holdout, el orden de los modelos cambia respecto a la validación cruzada. J48 fue el mejor en validación cruzada y el peor en el holdout. El MLP fue el mejor en el holdout y el mejor en la media de validación cruzada, pero con solo dos repeticiones. Esa inestabilidad es una señal de que las diferencias son ruido.</p>
+
+    <h3>5.3 Prueba de McNemar en el holdout</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Comparación pareada de aciertos y errores sobre las mismas 3,099 células.</caption>
+        <thead>
+          <tr><th>Comparación</th><th>A acierta, B falla</th><th>A falla, B acierta</th><th>Diferencia</th><th>Valor p</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Naive Bayes vs J48</td><td>7</td><td>6</td><td>+0.0323 pp</td><td>1.0000</td></tr>
+          <tr><td>Naive Bayes vs MLP</td><td>8</td><td>9</td><td>-0.0323 pp</td><td>1.0000</td></tr>
+          <tr><td>J48 vs MLP</td><td>3</td><td>5</td><td>-0.0645 pp</td><td>0.7266</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ninguna comparación es estadísticamente significativa. Con alpha = 0.05 no se rechaza la hipótesis de igualdad de rendimiento. La conclusión del holdout es que los tres modelos son indistinguibles en accuracy.</p>
+
+    <h3>5.4 Rendimiento por clase</h3>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Precisión, recall y F1 por clase en el holdout. La clase con menor recall es monocito.</caption>
+        <thead>
+          <tr><th>Modelo</th><th>Clase</th><th>Precisión</th><th>Recall</th><th>F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="5">Naive Bayes</td><td>Basófilo</td><td>0.9914</td><td>0.9914</td><td>0.9914</td></tr>
+          <tr><td>Eosinófilo</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr>
+          <tr><td>Linfocito</td><td>0.9514</td><td>0.9591</td><td>0.9552</td></tr>
+          <tr><td>Monocito</td><td>0.9727</td><td>0.9596</td><td>0.9661</td></tr>
+          <tr><td>Neutrófilo</td><td>0.9961</td><td>0.9990</td><td>0.9975</td></tr>
+          <tr><td rowspan="5">J48</td><td>Basófilo</td><td>0.9971</td><td>0.9914</td><td>0.9943</td></tr>
+          <tr><td>Eosinófilo</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr>
+          <tr><td>Linfocito</td><td>0.9486</td><td>0.9564</td><td>0.9525</td></tr>
+          <tr><td>Monocito</td><td>0.9683</td><td>0.9596</td><td>0.9639</td></tr>
+          <tr><td>Neutrófilo</td><td>0.9961</td><td>0.9990</td><td>0.9975</td></tr>
+          <tr><td rowspan="5">MLP</td><td>Basófilo</td><td>0.9943</td><td>0.9943</td><td>0.9943</td></tr>
+          <tr><td>Eosinófilo</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr>
+          <tr><td>Linfocito</td><td>0.9489</td><td>0.9619</td><td>0.9553</td></tr>
+          <tr><td>Monocito</td><td>0.9727</td><td>0.9596</td><td>0.9661</td></tr>
+          <tr><td>Neutrófilo</td><td>0.9970</td><td>0.9980</td><td>0.9975</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Basófilos, eosinófilos y neutrófilos se clasifican casi a la perfección. El problema está en linfocitos y monocitos. La F1 de linfocito queda entre 0.9525 y 0.9553, y la de monocito entre 0.9639 y 0.9661. El recall de monocito es 0.9596 en los tres modelos. Es decir, todos dejan pasar alrededor del 4% de los monocitos, y la mayoría los etiquetan como linfocitos.</p>
+
+    <h3>5.5 Matrices de confusión</h3>
+    <p>La confusión principal es linfocito contra monocito. En el holdout, Naive Bayes cometió 12 errores de linfocito a monocito y 17 de monocito a linfocito. J48 cometió 14 y 18. El MLP cometió 12 y 18. Esa frontera concentra entre 78% y 84% de todos los errores de cada modelo.</p>
+    <div class="table-wrap">
+      <table border="1" cellspacing="0" cellpadding="4">
+        <caption>Resumen de la confusión linfocito-monocito en el holdout.</caption>
+        <thead>
+          <tr><th>Modelo</th><th>Linfocito → monocito</th><th>Monocito → linfocito</th><th>Total L/M</th><th>% de todos los errores</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Naive Bayes</td><td>12</td><td>17</td><td>29</td><td>78.4%</td></tr>
+          <tr><td>J48</td><td>14</td><td>18</td><td>32</td><td>84.2%</td></tr>
+          <tr><td>MLP</td><td>12</td><td>18</td><td>30</td><td>83.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Las matrices completas están en el Anexo A. La diferencia entre modelos en esta frontera no es estable. En validación cruzada el MLP había reducido la confusión L/M; en el holdout, Naive Bayes tuvo menos errores de monocito a linfocito. Ningún modelo domina de forma consistente.</p>
+
+    <h3>5.6 Árbol J48</h3>
+    <p>El árbol entrenado con las 7,199 células tiene 24 hojas y 35 nodos. La primera división es granularidad. Esa variable separa granulocitos de agranulocitos. Después, el tipo de gránulo distingue neutrófilos, eosinófilos y basófilos. Para los agranulocitos, el árbol usa tamaño, cromatina, relación núcleo/citoplasma y forma del núcleo. La frontera linfocito-monocito se resuelve con color del citoplasma y forma celular, pero no del todo.</p>
+    <div class="figure">
+      <pre class="tree">granularity = yes
+├── granule_type = small   → Neutrophil (2318/5)
+├── granule_type = round   → Eosinophil (2189/1)
+├── granule_type = coarse  → Basophil (869/4)
+└── granule_type = nil     → Eosinophil (1/0)
+
+granularity = no
+├── cell_size = big        → Monocyte (848/8)
+└── cell_size = small
+    ├── chromatin_density = densely
+    │   ├── nuclear_cytoplasmic_ratio = high → Lymphocyte (797/31)
+    │   └── nuclear_cytoplasmic_ratio = low
+    │       ├── nucleus_shape = unsegmented-round → Lymphocyte (44/4)
+    │       ├── nucleus_shape = irregular → Lymphocyte / Monocyte (2/2)
+    │       └── nucleus_shape = unsegmented-indented
+    │           ├── cytoplasm_colour = blue → Monocyte (22/2)
+    │           └── cytoplasm_colour = purple blue
+    │               ├── cell_shape = round → Monocyte (29/9)
+    │               └── cell_shape = irregular → Lymphocyte (3/0)
+    └── chromatin_density = loosely
+        ├── nucleus_shape = unsegmented-round → Lymphocyte (16/2)
+        ├── nucleus_shape = irregular → Monocyte (4/1)
+        └── nucleus_shape = unsegmented-indented → Monocyte (52/2)</pre>
+    </div>
+    <p>Las reglas principales coinciden con la morfología descrita en la literatura. Los granulocitos se separan por granularidad y tipo de gránulo. Los agranulocitos se separan por tamaño y relación núcleo/citoplasma. El árbol es fácil de auditar, y esa es su ventaja frente al MLP. El texto completo del modelo está en el Anexo B.</p>
+
+    <h3>5.7 Síntesis de resultados</h3>
+    <ul>
+      <li>Los tres modelos superan ampliamente el baseline ZeroR de 32.2%.</li>
+      <li>En validación cruzada, J48 supera a Naive Bayes por 0.0347 puntos, una diferencia significativa pero prácticamente nula.</li>
+      <li>En el holdout, los tres modelos quedan entre 98.77% y 98.84%, sin diferencias significativas.</li>
+      <li>El MLP tiene el menor número de errores en el holdout, pero la ventaja es de dos células y no es significativa.</li>
+      <li>La confusión linfocito-monocito concentra la mayor parte de los errores.</li>
+      <li>El recall de monocito es el más bajo, alrededor de 0.96.</li>
+    </ul>
+  </section>
+
+  <section id="discusion">
+    <h2>6. Discusión</h2>
+
+    <h3>6.1 Un dataset altamente separable</h3>
+    <p>El resultado más importante no es el 99% de accuracy. Es que los once atributos son casi deterministas para la clase. La V de Cramér de granularidad es 0.998, la de tipo de gránulo 0.997 y la de color de gránulo 0.984. Con esa asociación, cualquier modelo razonable va a alcanzar un rendimiento alto. El experimento no demuestra que una red neuronal pueda diagnosticar leucemia desde una imagen. Demuestra que los atributos morfológicos contienen suficiente información para recuperar el tipo celular.</p>
+    <p>Hay una circularidad parcial. Los atributos son anotaciones de expertos, y los expertos usan esos mismos conceptos para asignar la etiqueta. El modelo aprende a reproducir una representación morfológica, no a descubrir morfología desde píxeles. Esa distinción debe quedar clara en cualquier presentación del trabajo. El valor del dataset está en evaluar la calidad de la representación y en comparar técnicas, no en claims clínicos.</p>
+
+    <h3>6.2 Significancia estadística y significancia práctica</h3>
+    <p>La diferencia entre Naive Bayes y J48 en validación cruzada es estadísticamente significativa, con p = 0.0070. También es irrelevante. Son 0.0347 puntos porcentuales, aproximadamente 2.5 células de 7,199. Con suficientes repeticiones, cualquier diferencia pequeña puede volverse significativa. La pregunta correcta no es solo si la diferencia existe, sino si importa.</p>
+    <p>En el holdout, ninguna diferencia es significativa. Los intervalos de confianza se solapan y las pruebas de McNemar dan valores p de 1.0, 1.0 y 0.7266. El orden de los modelos cambia entre validación cruzada y holdout. J48 gana en validación cruzada, el MLP gana en el holdout y Naive Bayes queda en medio. Esa inconsistencia es la mejor evidencia de que los tres modelos son equivalentes en este dataset.</p>
+
+    <h3>6.3 Interpretabilidad frente a rendimiento</h3>
+    <p>Si los tres modelos rinden igual, la decisión debe basarse en otros criterios. J48 ofrece reglas legibles y alineadas con la morfología. Sus primeras divisiones, granularidad y tipo de gránulo, son exactamente las que usaría un patólogo. Esa transparencia tiene valor en un contexto clínico, donde una predicción sin justificación es difícil de adoptar.</p>
+    <p>Naive Bayes es el modelo más simple y rápido. Su rendimiento es prácticamente idéntico al de J48 y al del MLP. Si el objetivo es una línea base confiable o un sistema con recursos limitados, es una opción razonable. Su supuesto de independencia es falso, porque los atributos morfológicos están correlacionados, pero el error adicional es pequeño en este dataset.</p>
+    <p>El MLP tiene el menor número de errores en el holdout, 36 contra 37 de Naive Bayes y 38 de J48. Dos células de diferencia no justifican la pérdida de interpretabilidad. La red neuronal sería defendible si su ventaja fuera grande, estable y estadísticamente significativa. No es el caso.</p>
+
+    <h3>6.4 La frontera linfocito-monocito</h3>
+    <p>Linfocitos y monocitos comparten rasgos. Ambos son agranulocitos, ambos tienen núcleo no segmentado y ambos pueden tener un citoplasma claro. La relación núcleo/citoplasma y el tamaño ayudan, pero no siempre alcanzan. El árbol usa cromatina, forma del núcleo, color del citoplasma y forma celular, y aun así confunde una parte de los casos.</p>
+    <p>El recall de monocito es el más bajo de las cinco clases. Los tres modelos dejan pasar alrededor del 4% de los monocitos. En un contexto clínico, ese error podría tener consecuencias distintas según el uso. Si el objetivo es detectar monocitos para un estudio específico, un falso negativo puede ser más costoso que una falsa alarma. Esa asimetría no está codificada en el dataset, porque no trae una matriz de costos.</p>
+    <p>Un análisis sensible al costo podría cambiar la conclusión. Si confundir un monocito con un linfocito cuesta más que lo contrario, el modelo con menos errores en esa dirección sería preferible. En el holdout, Naive Bayes tuvo 17 errores de monocito a linfocito, J48 y MLP tuvieron 18. En validación cruzada, el MLP había tenido menos errores en esa dirección. La ventaja no es estable. Para decidir con costos haría falta una matriz validada por expertos y más datos, no solo una hipótesis.</p>
+
+    <h3>6.5 Limitaciones y validez</h3>
+    <p><strong>Validez de constructo.</strong> Los atributos son anotaciones expertas, no mediciones automáticas. El modelo aprende de una representación ya interpretada. No se evalúa la capacidad de clasificar desde una imagen cruda.</p>
+    <p><strong>Validez interna.</strong> La validación cruzada y el holdout están bien separados, pero la partición es por célula, no por paciente. Si varias células del mismo frotis aparecen en entrenamiento y prueba, el rendimiento puede estar inflado por características de tinción o de preparación.</p>
+    <p><strong>Validez externa.</strong> El dataset proviene de un solo centro y de un solo protocolo de tinción. Los resultados no se pueden generalizar a otros microscopios, otras tinciones o células patológicas sin una validación externa.</p>
+    <p><strong>Validez estadística.</strong> Naive Bayes y J48 tienen diez repeticiones. El MLP tiene dos por costo computacional. Esa asimetría limita la comparación de variabilidad del MLP. La prueba de McNemar del holdout es válida, pero el holdout tiene 3,099 casos y solo 36 a 38 errores por modelo, así que la potencia para detectar diferencias pequeñas es limitada.</p>
+    <p><strong>Alcance clínico.</strong> WBCAtt contiene células normales. No incluye blastos, células displásicas ni poblaciones patológicas. El modelo no es una herramienta de diagnóstico y no debería presentarse como tal.</p>
+
+    <h3>6.6 Implicaciones</h3>
+    <p>Para este dataset, J48 es la mejor elección si se prioriza la interpretabilidad. Naive Bayes es una línea base sólida y económica. El MLP no ofrece una ventaja estadísticamente significativa que justifique su opacidad. Si el objetivo fuera desplegar un sistema real, el siguiente paso sería una partición por paciente, una validación externa, una matriz de costos validada por hematólogos y un análisis de calibración de probabilidades.</p>
+  </section>
+
+  <section id="conclusiones">
+    <h2>7. Conclusiones</h2>
+    <p>Los once atributos morfológicos de WBCAtt permiten clasificar los cinco tipos de leucocitos con un rendimiento cercano al 99%. Los tres modelos superan ampliamente el baseline de la clase mayoritaria. La representación morfológica es suficiente para esta tarea, aunque esa suficiencia está influida por la forma en que se construyó el dataset.</p>
+    <p>No se encontraron diferencias estadísticamente significativas entre Naive Bayes, J48 y el perceptrón multicapa en el holdout. En validación cruzada, J48 superó a Naive Bayes por 0.0347 puntos, una diferencia significativa pero sin relevancia práctica. El MLP tuvo el menor número de errores en el holdout, pero la ventaja fue de dos células y no se sostuvo en la comparación estadística.</p>
+    <p>La confusión principal es linfocito contra monocito. Esa frontera concentra entre 78% y 84% de los errores y explica por qué el recall de monocito es el más bajo. Los granulocitos, en cambio, se clasifican casi a la perfección.</p>
+    <p>La recomendación práctica es usar J48 cuando la interpretabilidad sea importante y Naive Bayes cuando se prefiera simplicidad y velocidad. El MLP no se justifica por rendimiento. La conclusión más robusta es que el dataset es altamente separable y que la elección del modelo debe basarse en criterios distintos al accuracy.</p>
+  </section>
+
+  <section id="referencias">
+    <h2>8. Referencias</h2>
+    <div class="refs">
+      <p>Acevedo, A., Merino, A., Alférez, S., Molina, Á., Boldú, L., &amp; Rodellar, J. (2020). A dataset of microscopic peripheral blood cell images for development of automatic recognition systems. <em>Data in Brief</em>, 30, 105474. https://doi.org/10.1016/j.dib.2020.105474</p>
+      <p>Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. <em>Neural Computation</em>, 10(7), 1895-1923.</p>
+      <p>Elkan, C. (2001). The foundations of cost-sensitive learning. <em>Proceedings of the 17th International Joint Conference on Artificial Intelligence</em>, 973-978.</p>
+      <p>Landis, J. R., &amp; Koch, G. G. (1977). The measurement of observer agreement for categorical data. <em>Biometrics</em>, 33(1), 159-174.</p>
+      <p>McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. <em>Psychometrika</em>, 12(2), 153-157.</p>
+      <p>Tsutsui, S., Pang, W., &amp; Wen, B. (2023). WBCAtt: A white blood cell dataset annotated with detailed morphological attributes. <em>Advances in Neural Information Processing Systems</em>, 36.</p>
+      <p>Witten, I. H., Frank, E., Hall, M. A., &amp; Pal, C. J. (2016). <em>Data Mining: Practical Machine Learning Tools and Techniques</em> (4th ed.). Morgan Kaufmann.</p>
+    </div>
+  </section>
+
+  <section id="anexos" class="page-break">
+    <h2>Anexos</h2>
+
+    <h3>Anexo A. Matrices de confusión del holdout</h3>
+    <p>Filas: clase real. Columnas: clase predicha. La diagonal contiene los aciertos.</p>
+
+    <h4>Naive Bayes</h4>
+    <div class="table-wrap">
+      <table class="matrix" border="1" cellspacing="0" cellpadding="3">
+        <thead>
+          <tr><th>Real / predicho</th><th>Basófilo</th><th>Eosinófilo</th><th>Linfocito</th><th>Monocito</th><th>Neutrófilo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Basófilo</td><td class="diag">346</td><td>0</td><td>0</td><td>0</td><td class="err">3</td></tr>
+          <tr><td>Eosinófilo</td><td>0</td><td class="diag">927</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>Linfocito</td><td class="err">3</td><td>0</td><td class="diag">352</td><td class="err">12</td><td>0</td></tr>
+          <tr><td>Monocito</td><td>0</td><td>0</td><td class="err">17</td><td class="diag">427</td><td class="err">1</td></tr>
+          <tr><td>Neutrófilo</td><td>0</td><td>0</td><td class="err">1</td><td>0</td><td class="diag">1010</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>J48</h4>
+    <div class="table-wrap">
+      <table class="matrix" border="1" cellspacing="0" cellpadding="3">
+        <thead>
+          <tr><th>Real / predicho</th><th>Basófilo</th><th>Eosinófilo</th><th>Linfocito</th><th>Monocito</th><th>Neutrófilo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Basófilo</td><td class="diag">346</td><td>0</td><td>0</td><td>0</td><td class="err">3</td></tr>
+          <tr><td>Eosinófilo</td><td>0</td><td class="diag">927</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>Linfocito</td><td class="err">1</td><td>0</td><td class="diag">351</td><td class="err">14</td><td class="err">1</td></tr>
+          <tr><td>Monocito</td><td>0</td><td>0</td><td class="err">18</td><td class="diag">427</td><td>0</td></tr>
+          <tr><td>Neutrófilo</td><td>0</td><td>0</td><td class="err">1</td><td>0</td><td class="diag">1010</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Perceptrón multicapa</h4>
+    <div class="table-wrap">
+      <table class="matrix" border="1" cellspacing="0" cellpadding="3">
+        <thead>
+          <tr><th>Real / predicho</th><th>Basófilo</th><th>Eosinófilo</th><th>Linfocito</th><th>Monocito</th><th>Neutrófilo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Basófilo</td><td class="diag">347</td><td>0</td><td>0</td><td>0</td><td class="err">2</td></tr>
+          <tr><td>Eosinófilo</td><td>0</td><td class="diag">927</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>Linfocito</td><td class="err">1</td><td>0</td><td class="diag">353</td><td class="err">12</td><td class="err">1</td></tr>
+          <tr><td>Monocito</td><td>0</td><td>0</td><td class="err">18</td><td class="diag">427</td><td>0</td></tr>
+          <tr><td>Neutrófilo</td><td class="err">1</td><td>0</td><td class="err">1</td><td>0</td><td class="diag">1009</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Árbol J48 completo</h3>
+    <pre class="tree">granularity = yes
+|   granule_type = small
+|   |   cytoplasm_colour = light blue: Neutrophil (2318.0/5.0)
+|   |   cytoplasm_colour = blue: Neutrophil (0.0)
+|   |   cytoplasm_colour = purple blue: Monocyte (2.0)
+|   granule_type = round: Eosinophil (2189.0/1.0)
+|   granule_type = coarse: Basophil (869.0/4.0)
+|   granule_type = nil: Eosinophil (1.0)
+granularity = no
+|   cell_size = big: Monocyte (848.0/8.0)
+|   cell_size = small
+|   |   chromatin_density = densely
+|   |   |   nuclear_cytoplasmic_ratio = low
+|   |   |   |   nucleus_shape = unsegmented-band: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = unsegmented-round: Lymphocyte (44.0/4.0)
+|   |   |   |   nucleus_shape = segmented-multilobed: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = segmented-bilobed: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = irregular
+|   |   |   |   |   cytoplasm_vacuole = no: Lymphocyte (2.0)
+|   |   |   |   |   cytoplasm_vacuole = yes: Monocyte (2.0)
+|   |   |   |   nucleus_shape = unsegmented-indented
+|   |   |   |   |   cytoplasm_colour = light blue: Monocyte (0.0)
+|   |   |   |   |   cytoplasm_colour = blue: Monocyte (22.0/2.0)
+|   |   |   |   |   cytoplasm_colour = purple blue
+|   |   |   |   |   |   cell_shape = round: Monocyte (29.0/9.0)
+|   |   |   |   |   |   cell_shape = irregular: Lymphocyte (3.0)
+|   |   nuclear_cytoplasmic_ratio = high: Lymphocyte (797.0/31.0)
+|   |   chromatin_density = loosely
+|   |   |   nucleus_shape = unsegmented-band: Monocyte (0.0)
+|   |   |   nucleus_shape = unsegmented-round: Lymphocyte (16.0/2.0)
+|   |   |   nucleus_shape = segmented-multilobed: Monocyte (0.0)
+|   |   |   nucleus_shape = segmented-bilobed: Monocyte (1.0)
+|   |   |   nucleus_shape = irregular: Monocyte (4.0/1.0)
+|   |   |   nucleus_shape = unsegmented-indented: Monocyte (52.0/2.0)
+
+Number of Leaves  : 	24
+Size of the tree : 	35</pre>
+
+    <h3>C. Configuraciones y comandos</h3>
+    <p>Los comandos usados para el holdout fueron:</p>
+    <pre class="tree">java -cp weka-3-8-7/weka.jar \
+  weka.classifiers.bayes.NaiveBayes \
+  -t dataset/wbcatt/wbcatt_trainval.arff \
+  -T dataset/wbcatt/wbcatt_test.arff \
+  -c 12
+
+java -cp weka-3-8-7/weka.jar \
+  weka.classifiers.trees.J48 \
+  -t dataset/wbcatt/wbcatt_trainval.arff \
+  -T dataset/wbcatt/wbcatt_test.arff \
+  -c 12
+
+java -cp weka-3-8-7/weka.jar \
+  weka.classifiers.functions.MultilayerPerceptron \
+  -t dataset/wbcatt/wbcatt_trainval.arff \
+  -T dataset/wbcatt/wbcatt_test.arff \
+  -c 12 -L 0.3 -M 0.2 -N 500 -V 0 -S 0 -E 20 -H a</pre>
+    <p>La validación cruzada repetida usó <code>-x 10 -s semilla</code>. Los archivos de resultados, predicciones y resúmenes están en <code>dataset/wbcatt/results/</code>.</p>
+  </section>
+
+  <footer class="doc-footer">
+    <p>Documento generado a partir de WBCAtt y Weka 3.8.7. Las cifras corresponden a las corridas registradas en <code>dataset/wbcatt/results/</code>.</p>
+  </footer>
+
+</main>
+</body>
+</html>

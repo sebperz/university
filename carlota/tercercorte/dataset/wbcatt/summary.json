@@ -1,0 +1,64 @@
+{
+  "source": "WBCAtt, NeurIPS 2023",
+  "license": "MIT (GitHub)",
+  "features": [
+    "cell_size",
+    "cell_shape",
+    "nucleus_shape",
+    "nuclear_cytoplasmic_ratio",
+    "chromatin_density",
+    "cytoplasm_vacuole",
+    "cytoplasm_texture",
+    "cytoplasm_colour",
+    "granule_type",
+    "granule_colour",
+    "granularity"
+  ],
+  "labels": [
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Neutrophil"
+  ],
+  "splits": {
+    "train": {
+      "rows": 6169,
+      "labels": {
+        "Basophil": 744,
+        "Eosinophil": 1876,
+        "Lymphocyte": 736,
+        "Monocyte": 829,
+        "Neutrophil": 1984
+      }
+    },
+    "val": {
+      "rows": 1030,
+      "labels": {
+        "Basophil": 125,
+        "Eosinophil": 314,
+        "Lymphocyte": 111,
+        "Monocyte": 146,
+        "Neutrophil": 334
+      }
+    },
+    "test": {
+      "rows": 3099,
+      "labels": {
+        "Basophil": 349,
+        "Eosinophil": 927,
+        "Lymphocyte": 367,
+        "Monocyte": 445,
+        "Neutrophil": 1011
+      }
+    }
+  },
+  "total_rows": 10298,
+  "overall_labels": {
+    "Basophil": 1218,
+    "Eosinophil": 3117,
+    "Lymphocyte": 1214,
+    "Monocyte": 1420,
+    "Neutrophil": 3329
+  }
+}

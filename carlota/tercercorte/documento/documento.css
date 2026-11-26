@@ -1,0 +1,283 @@
+@page {
+  size: A4;
+  margin: 2cm 2.2cm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #1d1c19;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11pt;
+  line-height: 1.55;
+}
+
+.doc {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 8px 48px;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1d1c19;
+  line-height: 1.2;
+  margin: 1.4em 0 0.5em;
+}
+
+h1 {
+  font-size: 24pt;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 15pt;
+  border-bottom: 1px solid #cfc8bb;
+  padding-bottom: 4px;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 12pt;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.75em;
+  text-align: justify;
+  hyphens: auto;
+}
+
+a {
+  color: #7a2824;
+  text-decoration: none;
+}
+
+ul, ol {
+  margin: 0 0 0.9em 1.2em;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 0.3em;
+}
+
+.cover {
+  height: 245mm;
+  padding-top: 48mm;
+  page-break-after: always;
+}
+
+.cover .eyebrow {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a2824;
+  margin-bottom: 14px;
+}
+
+.cover h1 {
+  font-size: 30pt;
+  max-width: 700px;
+  margin: 0 0 12px;
+}
+
+.cover .subtitle {
+  font-size: 14pt;
+  color: #4b4740;
+  max-width: 650px;
+  margin-bottom: 40px;
+}
+
+.cover .meta {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10pt;
+  color: #4b4740;
+  line-height: 1.8;
+}
+
+.abstract {
+  background: #f6f4ef;
+  border-left: 4px solid #7a2824;
+  padding: 12px 16px;
+  margin: 18px 0 24px;
+  page-break-before: always;
+  page-break-inside: avoid;
+}
+
+.abstract h2 {
+  margin-top: 0;
+  border: 0;
+  font-size: 12pt;
+}
+
+.keywords {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9.5pt;
+  color: #4b4740;
+  margin-top: 8px;
+}
+
+.toc {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.7;
+  margin: 16px 0 28px;
+  page-break-before: always;
+}
+
+.toc h2 {
+  margin-top: 0;
+}
+
+.toc p {
+  margin: 0 0 4px;
+  text-align: left;
+}
+
+.toc a {
+  color: #1d1c19;
+}
+
+.note {
+  background: #f6f4ef;
+  border: 1px solid #d8d2c6;
+  border-left: 4px solid #9a6b1f;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 10pt;
+  page-break-inside: avoid;
+}
+
+.warning {
+  background: #f7e9e6;
+  border-left: 4px solid #7a2824;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9pt;
+  line-height: 1.35;
+  page-break-inside: avoid;
+}
+
+caption {
+  caption-side: bottom;
+  text-align: left;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8.5pt;
+  color: #5b564e;
+  padding-top: 4px;
+}
+
+th, td {
+  border: 1px solid #a39a8b;
+  padding: 5px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+th {
+  background: #efebe3;
+  font-weight: 700;
+}
+
+td:first-child, th:first-child {
+  text-align: left;
+}
+
+.matrix td, .matrix th {
+  padding: 3px 4px;
+  font-size: 8.5pt;
+}
+
+.matrix .diag {
+  background: #e7f0ee;
+  font-weight: 700;
+}
+
+.matrix .err {
+  background: #f7e9e6;
+}
+
+.figure {
+  margin: 14px 0;
+  page-break-inside: avoid;
+}
+
+.figure pre {
+  margin: 0;
+}
+
+.tree {
+  font-family: "Courier New", monospace;
+  font-size: 8.2pt;
+  line-height: 1.45;
+  white-space: pre;
+  overflow-x: auto;
+  background: #fbfaf7;
+  border: 1px solid #d8d2c6;
+  padding: 10px 12px;
+  margin: 10px 0 14px;
+  page-break-inside: avoid;
+}
+
+.formula {
+  text-align: center;
+  font-style: italic;
+  margin: 10px 0 14px;
+  padding: 8px;
+  background: #fbfaf7;
+  border: 1px solid #d8d2c6;
+}
+
+.small {
+  font-size: 9pt;
+  color: #4b4740;
+}
+
+.center {
+  text-align: center;
+}
+
+.refs p {
+  text-align: left;
+  text-indent: -1.5em;
+  padding-left: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+.page-break {
+  page-break-before: always;
+}
+
+.no-break {
+  page-break-inside: avoid;
+}
+
+footer.doc-footer {
+  margin-top: 32px;
+  border-top: 1px solid #cfc8bb;
+  padding-top: 8px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8.5pt;
+  color: #5b564e;
+}
+
+@media print {
+  .doc {
+    max-width: none;
+    padding: 0;
+  }
+  a {
+    color: #1d1c19;
+  }
+}

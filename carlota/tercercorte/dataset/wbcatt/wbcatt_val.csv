@@ -1,0 +1,1031 @@
+cell_size,cell_shape,nucleus_shape,nuclear_cytoplasmic_ratio,chromatin_density,cytoplasm_vacuole,cytoplasm_texture,cytoplasm_colour,granule_type,granule_colour,granularity,label
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,irregular,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,irregular,irregular,low,loosely,yes,clear,light blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,clear,blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-round,low,loosely,yes,frosted,light blue,nil,nil,no,Monocyte
+big,irregular,irregular,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,high,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,yes,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,clear,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,irregular,irregular,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,densely,no,clear,light blue,nil,nil,no,Monocyte
+big,round,unsegmented-indented,low,loosely,yes,clear,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,irregular,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,irregular,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-round,low,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+small,irregular,unsegmented-indented,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-indented,low,densely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-round,low,loosely,yes,frosted,light blue,nil,nil,no,Monocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-indented,high,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,irregular,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,high,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,segmented-bilobed,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,blue,nil,nil,no,Monocyte
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,loosely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,round,irregular,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,loosely,no,clear,light blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,irregular,irregular,low,densely,no,clear,light blue,small,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,irregular,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-indented,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,irregular,unsegmented-indented,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,high,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,loosely,yes,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-round,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,low,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,light blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,densely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+small,irregular,irregular,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,low,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,no,clear,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,irregular,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-round,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-indented,low,densely,no,clear,purple blue,nil,nil,no,Monocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,loosely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,yes,clear,light blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,clear,light blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,irregular,unsegmented-indented,low,loosely,no,frosted,light blue,nil,nil,no,Monocyte
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-indented,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,irregular,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,loosely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,irregular,irregular,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,no,clear,purple blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-indented,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,irregular,low,loosely,no,clear,light blue,coarse,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+small,round,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,high,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,clear,light blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-indented,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-round,low,densely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,light blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-indented,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,loosely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,densely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,loosely,yes,clear,light blue,nil,nil,no,Monocyte
+small,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,irregular,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,irregular,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,loosely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,light blue,nil,nil,no,Monocyte
+big,irregular,irregular,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,densely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,densely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,light blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-indented,low,loosely,no,clear,purple blue,nil,nil,no,Monocyte
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-indented,high,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,low,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,densely,no,frosted,blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-round,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-indented,low,loosely,no,frosted,blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,irregular,unsegmented-round,low,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-indented,low,loosely,no,frosted,light blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,light blue,nil,nil,no,Monocyte
+small,round,unsegmented-round,high,densely,no,clear,light blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+small,irregular,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,irregular,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+big,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+big,round,segmented-bilobed,low,densely,yes,clear,light blue,round,red,yes,Eosinophil
+small,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-indented,low,loosely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-round,high,densely,no,frosted,purple blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,irregular,high,densely,no,clear,purple blue,nil,nil,no,Lymphocyte
+big,irregular,unsegmented-band,low,densely,yes,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,segmented-bilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,frosted,blue,nil,nil,no,Lymphocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,yes,clear,purple blue,nil,nil,no,Monocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,irregular,unsegmented-indented,low,loosely,no,clear,blue,nil,nil,no,Monocyte
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-multilobed,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+big,irregular,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,densely,yes,frosted,purple blue,nil,nil,no,Monocyte
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,irregular,unsegmented-indented,high,densely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,round,unsegmented-band,low,densely,no,clear,light blue,small,purple,yes,Neutrophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+small,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,irregular,irregular,low,loosely,yes,frosted,blue,nil,nil,no,Monocyte
+small,round,irregular,low,densely,no,clear,light blue,coarse,purple,yes,Basophil
+small,irregular,unsegmented-round,high,densely,no,clear,blue,nil,nil,no,Lymphocyte
+big,round,segmented-bilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil
+big,round,unsegmented-band,low,densely,no,clear,light blue,small,pink,yes,Neutrophil
+small,round,unsegmented-indented,low,loosely,no,frosted,purple blue,nil,nil,no,Monocyte
+small,round,segmented-multilobed,low,densely,no,clear,light blue,round,red,yes,Eosinophil

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección 03 · Datos, algoritmo o post-procesamiento</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/sort-widget.js" defer></script>
+</head>
+<body>
+<main class="lesson">
+
+  <header class="lesson-header">
+    <span class="kicker">Lección 03 · Bloque 3</span>
+    <h1>Datos, algoritmo o post-procesamiento</h1>
+    <p class="lede">El tablero dice "modificación del algoritmo vs modificación de datos" y luego agrega una tercera vía: post-procesamiento. Esa aparente contradicción es la pregunta de examen. La respuesta corta: los datos cambian lo que el modelo ve, el algoritmo cambia lo que el modelo optimiza, el post-procesamiento cambia lo que haces con la salida.</p>
+    <p class="byline">Curso de aprendizaje sensible al costo · Preparación de examen</p>
+  </header>
+
+  <div class="win">
+    <span class="label">Lo que te llevas</span>
+    <p>Vas a poder mirar una intervención y decir si actúa sobre los datos, sobre el entrenamiento o sobre la decisión final. También vas a poder justificar cuál conviene según el problema, el modelo y el momento en que conoces los costos.</p>
+  </div>
+
+  <h2>Datos: cambias lo que el modelo ve</h2>
+
+  <p>Si el 99% de los vehículos está bien, un modelo puede aprender a decir "todo bien" y acertar 99%. El costo de esa estrategia puede ser enorme. El remuestreo y los pesos buscan que la clase minoritaria pese más durante el entrenamiento.</p>
+
+  <p>Las técnicas típicas son oversampling de la clase minoritaria, undersampling de la mayoritaria, SMOTE para generar ejemplos sintéticos y pesos de clase. En Weka, `Resample`, `SMOTE` y `ClassBalancer` viven en esta familia.</p>
+
+  <div class="callout warning">
+    <span class="label">Error clásico</span>
+    <p>Si aplicas SMOTE antes de separar los folds de validación, creas ejemplos sintéticos con información que debería estar fuera del entrenamiento. El modelo parece mejor de lo que es. Aplica el filtro dentro de cada fold o dentro de un `FilteredClassifier`. En un examen, esta es una respuesta que vale puntos.</p>
+  </div>
+
+  <p>El remuestreo también puede descalibrar las probabilidades. Si entrenas con una proporción 50/50 y la realidad es 1/99, la probabilidad que escupe el modelo no es la probabilidad real. El umbral de 0,14 deja de significar lo que creías. Calibra el modelo o ajusta el umbral con datos que reflejen la prevalencia real.</p>
+
+  <p>SMOTE no inventa información. Interpola entre ejemplos existentes. Si la clase minoritaria tiene pocos casos y mucho ruido, puede crear puntos que no corresponden a ningún vehículo real. Úsalo cuando tenga sentido geométrico, no porque suene moderno.</p>
+
+  <h2>Algoritmo: cambias lo que el modelo optimiza</h2>
+
+  <p>Aquí el costo entra en la función de pérdida o en el criterio de división. El modelo no se limita a mover el umbral. Aprende una frontera distinta.</p>
+
+  <p>En una regresión logística, un peso mayor para la clase positiva empuja los coeficientes. En un árbol sensible al costo, el criterio de división puede preferir separar fallas aunque aumente la impureza global. MetaCost entrena varios modelos, reetiqueta ejemplos según el costo esperado y vuelve a entrenar. En redes neuronales, la pérdida ponderada es la versión más directa.</p>
+
+  <p>La limitación práctica es el soporte. No todos los algoritmos aceptan pesos. Algunos solo cambian la frecuencia de las clases y no el costo real. Y si el costo depende de cada instancia, un peso por clase no alcanza. Un vehículo viejo con ruta larga puede costar mucho más que uno nuevo con ruta corta.</p>
+
+  <p>En Weka, `CostSensitiveClassifier` con `minimizeExpectedCost=false` hace reweighting de las instancias. Queda en el límite entre datos y algoritmo. Para el examen, lo importante es que no es post-procesamiento: el modelo se entrena con pesos distintos.</p>
+
+  <h2>Post-procesamiento: cambias la decisión</h2>
+
+  <p>El modelo se entrena igual. Después conviertes probabilidad en acción con una regla que incorpora costos. Es la vía más barata cuando ya tienes un modelo decente y una matriz de costos confiable.</p>
+
+  <p>Los ejemplos típicos son bajar el umbral, elegir la clase con menor costo esperado y usar `ThresholdSelector` o `CostSensitiveClassifier` con `minimizeExpectedCost=true` en Weka. También puedes cambiar la regla cuando cambian los costos, sin reentrenar nada.</p>
+
+  <p>La condición es que las probabilidades estén calibradas. Si el modelo dice 18% pero la frecuencia real de falla en ese grupo es 8%, el umbral de 14% no significa lo que crees. Ajusta el umbral en un conjunto de validación, nunca en el de prueba. Si el modelo no produce probabilidades, primero necesitas un método que las produzca o una regla de decisión equivalente.</p>
+
+  <h2>Cuál conviene</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Enfoque</th>
+          <th>Qué cambia</th>
+          <th>Ejemplo</th>
+          <th>Riesgo principal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Datos</td>
+          <td>La distribución del entrenamiento</td>
+          <td>SMOTE, Resample, ClassBalancer</td>
+          <td>Leakage y descalibración</td>
+        </tr>
+        <tr>
+          <td>Algoritmo</td>
+          <td>La función que se optimiza</td>
+          <td>Pérdida ponderada, árbol sensible al costo</td>
+          <td>Soporte limitado e inestabilidad</td>
+        </tr>
+        <tr>
+          <td>Post-procesamiento</td>
+          <td>La regla que convierte probabilidad en acción</td>
+          <td>Umbral, costo esperado mínimo</td>
+          <td>Depende de probabilidades calibradas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Elkan argumenta que, para Bayes y árboles estándar, cambiar el balance de clases tiene poco efecto sobre el clasificador y que lo recomendable es aprender con los datos como están y decidir con las probabilidades y los costos. No es una ley universal. Si el modelo está sesgado o la clase es rarísima, el remuestreo puede ayudar. Pero si tienes probabilidades razonables y costos claros, el umbral es la intervención más directa.</p>
+
+  <p>Para el examen, usa esta regla. Si te dan un modelo ya entrenado y una matriz de costos, post-procesamiento. Si te dicen que el modelo ignora la clase minoritaria, datos o algoritmo. Si te piden modificar la función de pérdida, algoritmo. Si te piden cambiar la distribución del entrenamiento, datos.</p>
+
+  <div class="sort-widget" data-sort-widget>
+    <div class="sort-header">
+      <h3>Clasifica la intervención</h3>
+      <span class="sort-score" data-sort-score>0 de 7</span>
+    </div>
+
+    <div class="sort-item" data-answer="datos" data-explanation="Duplicar cambia la distribución de clases del entrenamiento. Es una intervención a nivel de datos.">
+      <p class="sort-text">1. Duplicar los vehículos con falla en el conjunto de entrenamiento.</p>
+      <div class="sort-actions">
+        <button type="button" data-choice="datos">Datos</button>
+        <button type="button" data-choice="algoritmo">Algoritmo</button>
+        <button type="button" data-choice="post">Post-procesamiento</button>
+      </div>
+      <p class="sort-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="sort-item" data-answer="algoritmo" data-explanation="El peso entra en la función que el modelo optimiza durante el entrenamiento.">
+      <p class="sort-text">2. Poner peso 6 a los fallos en la función de pérdida.</p>
+      <div class="sort-actions">
+        <button type="button" data-choice="datos">Datos</button>
+        <button type="button" data-choice="algoritmo">Algoritmo</button>
+        <button type="button" data-choice="post">Post-procesamiento</button>
+      </div>
+      <p class="sort-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="sort-item" data-answer="post" data-explanation="El modelo no cambia. Cambia la regla que convierte probabilidad en acción.">
+      <p class="sort-text">3. Bajar el umbral de 0,5 a 0,14 después de entrenar.</p>
+      <div class="sort-actions">
+        <button type="button" data-choice="datos">Datos</button>
+        <button type="button" data-choice="algoritmo">Algoritmo</button>
+        <button type="button" data-choice="post">Post-procesamiento</button>
+      </div>
+      <p class="sort-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="sort-item" data-answer="datos" data-explanation="SMOTE crea ejemplos nuevos en el espacio de atributos. Es una técnica de remuestreo.">
+      <p class="sort-text">4. Generar vehículos sintéticos con SMOTE.</p>
+      <div class="sort-actions">
+        <button type="button" data-choice="datos">Datos</button>
+        <button type="button" data-choice="algoritmo">Algoritmo</button>
+        <button type="button" data-choice="post">Post-procesamiento</button>
+      </div>
+      <p class="sort-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="sort-item" data-answer="post" data-explanation="Weka elige la clase con menor costo esperado al predecir. El clasificador base ya está entrenado.">
+      <p class="sort-text">5. Usar CostSensitiveClassifier con minimizeExpectedCost=true.</p>
+      <div class="sort-actions">
+        <button type="button" data-choice="datos">Datos</button>
+        <button type="button" data-choice="algoritmo">Algoritmo</button>
+        <button type="button" data-choice="post">Post-procesamiento</button>
+      </div>
+      <p class="sort-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="sort-item" data-answer="algoritmo" data-explanation="El criterio de división incorpora costos. El modelo aprende una frontera distinta.">
+      <p class="sort-text">6. Entrenar un árbol que minimiza el costo esperado en cada división.</p>
+      <div class="sort-actions">
+        <button type="button" data-choice="datos">Datos</button>
+        <button type="button" data-choice="algoritmo">Algoritmo</button>
+        <button type="button" data-choice="post">Post-procesamiento</button>
+      </div>
+      <p class="sort-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="sort-item" data-answer="datos" data-explanation="Resample cambia el conjunto de entrenamiento al submuestrear la clase mayoritaria.">
+      <p class="sort-text">7. Aplicar Resample para submuestrear vehículos sanos.</p>
+      <div class="sort-actions">
+        <button type="button" data-choice="datos">Datos</button>
+        <button type="button" data-choice="algoritmo">Algoritmo</button>
+        <button type="button" data-choice="post">Post-procesamiento</button>
+      </div>
+      <p class="sort-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h2>Practica</h2>
+
+  <div class="quiz" data-quiz data-explanation="El post-procesamiento deja el modelo como está y cambia la regla de decisión. Es la vía más barata cuando los costos cambian.">
+    <p class="quiz-prompt"><span class="qnum">1</span> ¿Qué cambia el post-procesamiento?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">El modelo, no la decisión final.</button>
+      <button class="quiz-option" data-correct="false">Los datos, no el modelo entrenado.</button>
+      <button class="quiz-option" data-correct="true">La decisión, no el modelo entrenado.</button>
+      <button class="quiz-option" data-correct="false">El costo, no la probabilidad estimada.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="SMOTE antes de la validación cruzada filtra información del conjunto de prueba al entrenamiento. El modelo parece mejor de lo que es.">
+    <p class="quiz-prompt"><span class="qnum">2</span> ¿Qué riesgo tiene aplicar SMOTE antes de la validación cruzada?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">Aumentar demasiado la capacidad del clasificador base.</button>
+      <button class="quiz-option" data-correct="false">Reducir la varianza de las probabilidades calibradas.</button>
+      <button class="quiz-option" data-correct="false">Eliminar ejemplos de la clase mayoritaria por error.</button>
+      <button class="quiz-option" data-correct="true">Filtrar información del conjunto de prueba al entrenamiento.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="Con minimizeExpectedCost=true, Weka elige la clase con menor costo esperado al predecir. Eso es post-procesamiento.">
+    <p class="quiz-prompt"><span class="qnum">3</span> En Weka, `minimizeExpectedCost=true` hace principalmente...</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">Remuestreo de la clase minoritaria en entrenamiento.</button>
+      <button class="quiz-option" data-correct="true">Post-procesamiento con costo esperado mínimo.</button>
+      <button class="quiz-option" data-correct="false">Modificación de la función de pérdida del árbol.</button>
+      <button class="quiz-option" data-correct="false">Selección de atributos sensibles al costo del modelo.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="Elkan recomienda aprender con los datos como están y decidir con las probabilidades y los costos. El remuestreo no es su primera opción para Bayes y árboles estándar.">
+    <p class="quiz-prompt"><span class="qnum">4</span> Elkan recomienda, para Bayes y árboles estándar...</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">Balancear las clases antes de entrenar el modelo.</button>
+      <button class="quiz-option" data-correct="false">Duplicar los ejemplos de la clase minoritaria.</button>
+      <button class="quiz-option" data-correct="true">Aprender con los datos dados y decidir con costos.</button>
+      <button class="quiz-option" data-correct="false">Eliminar los ejemplos de la clase mayoritaria.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <h2>Para llevar</h2>
+
+  <ul>
+    <li>Datos cambia lo que el modelo ve. Algoritmo cambia lo que optimiza. Post-procesamiento cambia la decisión.</li>
+    <li>El remuestreo puede filtrar información si lo aplicas antes de la validación. También puede descalibrar las probabilidades.</li>
+    <li>El umbral es la intervención más barata cuando ya tienes un modelo decente y costos confiables.</li>
+    <li>En Weka, `minimizeExpectedCost=true` es post-procesamiento. `false` es reweighting durante el entrenamiento.</li>
+  </ul>
+
+  <div class="source-card">
+    <span class="label">Fuente primaria</span>
+    <p>Charles Elkan, <a href="https://ijcai.org/proceedings/2001/0133.pdf">"The Foundations of Cost-Sensitive Learning"</a> (IJCAI, 2001), secciones 1 y 2. Para la parte práctica, el ejemplo de <a href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html">scikit-learn</a> muestra el umbral y la métrica de negocio con código ejecutable. La <a href="https://waikato.github.io/weka-wiki/cost_sensitive_classifier">wiki de Weka</a> explica los dos modos del clasificador sensible al costo.</p>
+  </div>
+
+  <div class="ask">
+    <span class="label">Pregunta sin pena</span>
+    <p>Si tienes un caso concreto, dime qué modelo y qué costos tienes y te ayudo a decidir si conviene tocar datos, algoritmo o umbral. También puedo explicarte la diferencia entre reweighting y costo esperado mínimo en Weka.</p>
+  </div>
+
+  <nav class="lesson-nav" aria-label="Navegación de la lección">
+    <a href="0002-curvas-roc-y-costo.html">← Lección 02 · Curvas ROC y de costo</a>
+    <a class="next" href="0004-metricas-de-negocio.html">Lección 04 · Métricas de negocio y riesgo →</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <p>Curso de aprendizaje sensible al costo. Lección 03 de 04.</p>
+  <p><a href="../reference/formulario.html">Formulario</a> · <a href="../MISSION.md">Misión</a> · <a href="../RESOURCES.md">Recursos</a></p>
+</footer>
+
+</body>
+</html>

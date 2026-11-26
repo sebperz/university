@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección 04 · Métricas de negocio y riesgo</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/roi-lab.js" defer></script>
+</head>
+<body>
+<main class="lesson">
+
+  <header class="lesson-header">
+    <span class="kicker">Lección 04 · Bloque 4</span>
+    <h1>El riesgo se explica en dinero</h1>
+    <p class="lede">Una probabilidad no es una explicación de negocio. "El modelo dice 18%" no le dice al gerente qué hacer. "El riesgo es 18%, por encima del umbral de 14%; una falla cuesta $900 y una inspección $150; recomiendo inspeccionar" sí.</p>
+    <p class="byline">Curso de aprendizaje sensible al costo · Preparación de examen</p>
+  </header>
+
+  <div class="win">
+    <span class="label">Lo que te llevas</span>
+    <p>Vas a poder convertir una matriz de confusión en costo, ahorro y ROI, y a poder explicar una decisión de riesgo sin esconderla detrás de una probabilidad. También vas a poder decir qué le falta a un SHAP normal para ser una explicación sensible al costo.</p>
+  </div>
+
+  <h2>De la matriz al dinero</h2>
+
+  <p>Ya tienes el costo total del modelo. Ahora necesitas una línea base. El ahorro es la diferencia entre lo que cuesta la situación actual y lo que cuesta el modelo. El ROI pone ese ahorro en relación con lo que costó implementar el modelo.</p>
+
+  <div class="formula">
+    <span class="eq">Costo del modelo = FP × C<sub>FP</sub> + FN × C<sub>FN</sub></span>
+    <span class="where">La misma fórmula de la Lección 01, aplicada al conjunto de evaluación.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">Ahorro = costo de la línea base − costo del modelo</span>
+    <span class="where">La línea base puede ser "no hacer nada", el programa actual o la regla que la empresa usa hoy.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">Beneficio neto = ahorro − costo de implementación</span>
+    <span class="where">El costo de implementación incluye desarrollo, operación, inspecciones y mantenimiento del sistema.</span>
+  </div>
+
+  <div class="formula">
+    <span class="eq">ROI = <span class="frac"><span>beneficio neto</span><span>costo de implementación</span></span> × 100</span>
+    <span class="where">El ROI es una métrica del proyecto, no del modelo. Cambia si cambias la línea base o el periodo.</span>
+  </div>
+
+  <p>Con la flota de la Lección 01: el modelo cuesta $28.500, la línea base de no intervenir cuesta $90.000 y la implementación cuesta $20.000. El ahorro es $61.500. El beneficio neto es $41.500. El ROI es 207,5%.</p>
+
+  <p>Ese 207,5% no significa que el modelo sea dos veces mejor. Significa que el beneficio neto es 2,075 veces la inversión en este periodo y con esta línea base. Si la empresa ya inspecciona el 30% de la flota, la línea base no es $90.000. Es el costo del programa actual. Compara contra eso. Un ROI gigante contra "no hacer nada" puede ocultar que el programa actual ya funcionaba.</p>
+
+  <h2>Flota, el caso que el tablero menciona</h2>
+
+  <p>El bloque 4 dice "ROI, Flota, Explicabilidad sensible al costo". "Flota" probablemente se refiere al caso de negocio, no a una métrica estadística. En una flota, el costo de un falso negativo incluye grúa, taller, vehículo fuera de servicio y riesgo. El de un falso positivo incluye inspección, tiempo de taller y molestia. Si el profesor usa otra definición, confírmala. La lógica no cambia: traduce cada error a dinero y compara contra la línea base.</p>
+
+  <p>Las métricas de negocio que suelen pedir son costo total, costo por vehículo, ahorro esperado, ROI, fallas evitadas y falsas alarmas por cada 100 inspecciones. No son equivalentes. El ROI puede ser alto con un ahorro pequeño si la inversión es minúscula. El costo por vehículo es más fácil de comparar entre flotas de distinto tamaño.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica</th>
+          <th>Fórmula</th>
+          <th>Para qué sirve</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Costo total</td>
+          <td>FP × C<sub>FP</sub> + FN × C<sub>FN</sub></td>
+          <td>Comparar modelos bajo la misma matriz</td>
+        </tr>
+        <tr>
+          <td>Ahorro</td>
+          <td>Costo base − costo modelo</td>
+          <td>Mostrar el impacto absoluto</td>
+        </tr>
+        <tr>
+          <td>ROI</td>
+          <td>Beneficio neto / inversión × 100</td>
+          <td>Comparar proyectos de distinto tamaño</td>
+        </tr>
+        <tr>
+          <td>Costo por vehículo</td>
+          <td>Costo total / número de vehículos</td>
+          <td>Comparar flotas de distinto tamaño</td>
+        </tr>
+        <tr>
+          <td>Falsas alarmas por 100</td>
+          <td>FP / (FP + TP) × 100</td>
+          <td>Medir la carga operativa de las inspecciones</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lab" data-roi-lab>
+    <div class="lab-header">
+      <h3>Calculadora de costo, ahorro y ROI</h3>
+      <span class="hint">Cambia los números y mira el proyecto</span>
+    </div>
+
+    <div class="lab-controls two-col">
+      <div class="lab-control">
+        <label for="roi-fp">Falsos positivos</label>
+        <input id="roi-fp" data-fp type="number" min="0" step="1" value="70">
+      </div>
+      <div class="lab-control">
+        <label for="roi-fn">Falsos negativos</label>
+        <input id="roi-fn" data-fn type="number" min="0" step="1" value="20">
+      </div>
+      <div class="lab-control">
+        <label for="roi-cfp">Costo de un falso positivo</label>
+        <input id="roi-cfp" data-cfp type="number" min="0" step="10" value="150">
+      </div>
+      <div class="lab-control">
+        <label for="roi-cfn">Costo de un falso negativo</label>
+        <input id="roi-cfn" data-cfn type="number" min="0" step="10" value="900">
+      </div>
+      <div class="lab-control">
+        <label for="roi-base">Costo de la línea base</label>
+        <input id="roi-base" data-base type="number" min="0" step="1000" value="90000">
+      </div>
+      <div class="lab-control">
+        <label for="roi-impl">Costo de implementación</label>
+        <input id="roi-impl" data-impl type="number" min="0" step="1000" value="20000">
+      </div>
+    </div>
+
+    <div class="lab-readout">
+      <div class="lab-result">
+        <span class="big" data-roi>207,5%</span>
+        <span class="small">ROI del proyecto</span>
+      </div>
+      <div class="lab-verdict" data-roi-verdict>Calculando...</div>
+    </div>
+
+    <div class="roi-outputs">
+      <div class="lab-result">
+        <span class="big" data-model-cost>$28.500</span>
+        <span class="small">costo del modelo</span>
+      </div>
+      <div class="lab-result">
+        <span class="big" data-savings>$61.500</span>
+        <span class="small">ahorro vs línea base</span>
+      </div>
+      <div class="lab-result">
+        <span class="big" data-net>$41.500</span>
+        <span class="small">beneficio neto</span>
+      </div>
+    </div>
+  </div>
+
+  <p>Prueba subir la línea base y mira cómo el ROI se infla sin que el modelo haya cambiado. Prueba subir el costo de implementación hasta que el beneficio neto se vuelva negativo. Esa es la conversación que un gerente entiende.</p>
+
+  <h2>Explicabilidad sensible al costo</h2>
+
+  <p>SHAP y LIME explican por qué el modelo dio un puntaje. No explican por qué la decisión vale la pena. Una explicación sensible al costo conecta tres cosas: probabilidad, umbral y consecuencia.</p>
+
+  <p>Una explicación completa se ve así. "Riesgo estimado 18%. Umbral 14,3%. Si no inspeccionas y falla, cuesta $900. Si inspeccionas, cuesta $150. La inspección tiene menor costo esperado." Eso es más útil que "la edad del vehículo contribuyó 0,12 al score". La atribución de variables puede ser parte de la explicación, pero no reemplaza la justificación económica.</p>
+
+  <p>SHAP y LIME tienen problemas conocidos. Son inestables con variables correlacionadas, cambian con el remuestreo y pueden dar explicaciones distintas para casos parecidos. Un estudio de 2025 encontró que los clasificadores sensibles al costo con costos por instancia producen explicaciones menos estables, sobre todo con desbalance alto. Si el examen pregunta por limitaciones de explicabilidad, esa es una respuesta sólida.</p>
+
+  <p>La calibración también importa. El umbral compara una probabilidad con costos. Si la probabilidad no está calibrada, la comparación es decorativa. Un modelo puede ordenar bien y estar mal calibrado. Para decidir con umbral, necesitas ambas cosas.</p>
+
+  <h2>Cómo presentar el riesgo</h2>
+
+  <ol class="steps">
+    <li>Da la probabilidad y el umbral en la misma frase. "18%, por encima de 14,3%" se entiende. "18%" solo, no.</li>
+    <li>Traduce cada acción a costo esperado. Inspeccionar cuesta $150. No inspeccionar cuesta $900 si falla.</li>
+    <li>Recomienda la acción con menor costo esperado, no la más probable. A veces la acción correcta es intervenir con 20% de probabilidad.</li>
+    <li>Declara la línea base y el periodo del ROI. Sin eso, el número no significa nada.</li>
+    <li>Si das un rango, di de dónde sale. La incertidumbre del costo también es información.</li>
+  </ol>
+
+  <h2>Practica</h2>
+
+  <div class="quiz" data-quiz data-explanation="90.000 − 28.500 = 61.500. El ahorro es la diferencia entre la línea base y el costo del modelo.">
+    <p class="quiz-prompt"><span class="qnum">1</span> Si el costo del modelo es $28.500 y la línea base es $90.000, ¿cuál es el ahorro?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">$28.500</button>
+      <button class="quiz-option" data-correct="true">$61.500</button>
+      <button class="quiz-option" data-correct="false">$90.000</button>
+      <button class="quiz-option" data-correct="false">$118.500</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="Beneficio neto = 61.500 − 20.000 = 41.500. ROI = 41.500 / 20.000 × 100 = 207,5%.">
+    <p class="quiz-prompt"><span class="qnum">2</span> Con un ahorro de $61.500 y una inversión de $20.000, ¿cuál es el ROI?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">307,5%</button>
+      <button class="quiz-option" data-correct="false">67,5%</button>
+      <button class="quiz-option" data-correct="false">3,075%</button>
+      <button class="quiz-option" data-correct="true">207,5%</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="SHAP explica la contribución de las variables. Una explicación sensible al costo añade el umbral y el costo de cada acción para justificar la decisión.">
+    <p class="quiz-prompt"><span class="qnum">3</span> ¿Qué añade una explicación sensible al costo a un SHAP normal?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">La importancia de cada variable en el modelo.</button>
+      <button class="quiz-option" data-correct="false">La probabilidad calibrada de cada instancia.</button>
+      <button class="quiz-option" data-correct="true">El umbral y el costo de cada acción posible.</button>
+      <button class="quiz-option" data-correct="false">La precisión global del clasificador entrenado.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="El umbral compara una probabilidad con costos. Si la probabilidad no refleja la frecuencia real, la comparación produce decisiones caras.">
+    <p class="quiz-prompt"><span class="qnum">4</span> ¿Por qué la calibración importa para el umbral?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">Porque el umbral solo depende de la matriz de costos.</button>
+      <button class="quiz-option" data-correct="true">Porque el umbral compara probabilidades con costos.</button>
+      <button class="quiz-option" data-correct="false">Porque la calibración cambia la matriz de costos.</button>
+      <button class="quiz-option" data-correct="false">Porque la calibración elimina los falsos positivos.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <h2>Para llevar</h2>
+
+  <ul>
+    <li>El ROI es una métrica del proyecto. Depende de la línea base, la inversión y el periodo.</li>
+    <li>Ahorro = costo base − costo modelo. Beneficio neto = ahorro − implementación. ROI = beneficio neto / implementación × 100.</li>
+    <li>Una explicación sensible al costo une probabilidad, umbral, costo de cada acción y recomendación.</li>
+    <li>Sin calibración, el umbral es una comparación entre números que no significan lo que crees.</li>
+  </ul>
+
+  <div class="source-card">
+    <span class="label">Fuente primaria</span>
+    <p>El ejemplo de <a href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html">scikit-learn sobre métricas de negocio y umbral</a> muestra cómo se pasa de una matriz de costos a una ganancia concreta. Para explicabilidad, el artículo <a href="https://arxiv.org/pdf/2509.01409">"Evaluating the stability of model explanations in instance-dependent cost-sensitive credit scoring"</a> (EJOR, 2025) conecta SHAP y LIME con costos por instancia. La regla de decisión sigue viniendo de <a href="https://ijcai.org/proceedings/2001/0133.pdf">Elkan</a>.</p>
+  </div>
+
+  <div class="ask">
+    <span class="label">Pregunta sin pena</span>
+    <p>Si tienes un caso de negocio, tráelo con números y lo armamos. Puedo ayudarte a calcular el ahorro, detectar una línea base tramposa o escribir una explicación de riesgo que un gerente entienda.</p>
+  </div>
+
+  <nav class="lesson-nav" aria-label="Navegación de la lección">
+    <a href="0003-datos-algoritmo-postprocesamiento.html">← Lección 03 · Datos, algoritmo o post-procesamiento</a>
+    <a class="next" href="index.html">Mapa del curso →</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <p>Curso de aprendizaje sensible al costo. Lección 04 de 04.</p>
+  <p><a href="../reference/formulario.html">Formulario</a> · <a href="../MISSION.md">Misión</a> · <a href="../RESOURCES.md">Recursos</a></p>
+</footer>
+
+</body>
+</html>

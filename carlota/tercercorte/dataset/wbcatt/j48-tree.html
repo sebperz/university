@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Árbol J48 legible · WBCAtt</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+  <style>
+    .tree {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      white-space: pre;
+      overflow-x: auto;
+      background: var(--paper-strong);
+      border: 1px solid var(--rule);
+      border-radius: 0.35rem;
+      padding: 1rem 1.1rem;
+      margin: 1.2rem 0;
+    }
+    .tree .yes { color: var(--teal); font-weight: 700; }
+    .tree .no { color: var(--accent); font-weight: 700; }
+    .rule-table td:last-child { text-align: left; }
+    details {
+      margin: 1.4rem 0;
+      border: 1px solid var(--rule);
+      border-radius: 0.35rem;
+      background: var(--paper-strong);
+      padding: 0.8rem 1rem;
+    }
+    summary {
+      cursor: pointer;
+      font-family: var(--sans);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    details .tree { border: 0; padding: 0.8rem 0 0; }
+  </style>
+</head>
+<body>
+<main class="lesson">
+
+  <header class="lesson-header">
+    <span class="kicker">WBCAtt · Modelo J48</span>
+    <h1>El árbol, pero legible</h1>
+    <p class="lede">Weka dibuja el árbol con las etiquetas encimadas. El modelo real se lee mejor como texto. Aquí está la estructura principal, las reglas que importan y el árbol completo.</p>
+    <p class="byline">Entrenado con <code>wbcatt_trainval.arff</code> · 7,199 células · clase <code>label</code></p>
+  </header>
+
+  <div class="win">
+    <span class="label">Cómo leerlo</span>
+    <p>Cada línea es una condición. La sangría marca el nivel. Al final de una rama aparece la clase predicha y dos números entre paréntesis: instancias correctas e incorrectas en el entrenamiento. Una hoja con <code>(0.0)</code> no aporta nada; aparece porque Weka conserva la rama.</p>
+  </div>
+
+  <h2>Estructura principal</h2>
+
+  <pre class="tree"><span class="yes">granularity = yes</span>
+├── granule_type = small   → Neutrophil (2318/5)
+├── granule_type = round   → Eosinophil (2189/1)
+├── granule_type = coarse  → Basophil (869/4)
+└── granule_type = nil     → Eosinophil (1/0)
+
+<span class="no">granularity = no</span>
+├── cell_size = big        → Monocyte (848/8)
+└── cell_size = small
+    ├── chromatin_density = densely
+    │   ├── nuclear_cytoplasmic_ratio = high → Lymphocyte (797/31)
+    │   └── nuclear_cytoplasmic_ratio = low
+    │       ├── nucleus_shape = unsegmented-round → Lymphocyte (44/4)
+    │       ├── nucleus_shape = irregular → Lymphocyte / Monocyte (2/2)
+    │       └── nucleus_shape = unsegmented-indented
+    │           ├── cytoplasm_colour = blue → Monocyte (22/2)
+    │           └── cytoplasm_colour = purple blue
+    │               ├── cell_shape = round → Monocyte (29/9)
+    │               └── cell_shape = irregular → Lymphocyte (3/0)
+    └── chromatin_density = loosely
+        ├── nucleus_shape = unsegmented-round → Lymphocyte (16/2)
+        ├── nucleus_shape = irregular → Monocyte (4/1)
+        └── nucleus_shape = unsegmented-indented → Monocyte (52/2)</pre>
+
+  <h2>Las reglas que explican casi todo</h2>
+
+  <div class="table-wrap">
+    <table class="rule-table">
+      <thead>
+        <tr>
+          <th>Condición</th>
+          <th>Clase</th>
+          <th>Instancias</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Granularity = yes y granule_type = round</td>
+          <td>Eosinophil</td>
+          <td>2189, 1 error</td>
+        </tr>
+        <tr>
+          <td>Granularity = yes y granule_type = small</td>
+          <td>Neutrophil</td>
+          <td>2318, 5 errores</td>
+        </tr>
+        <tr>
+          <td>Granularity = yes y granule_type = coarse</td>
+          <td>Basophil</td>
+          <td>869, 4 errores</td>
+        </tr>
+        <tr>
+          <td>Granularity = no y cell_size = big</td>
+          <td>Monocyte</td>
+          <td>848, 8 errores</td>
+        </tr>
+        <tr>
+          <td>Granularity = no, cell_size = small, chromatin_density = densely, N/C ratio = high</td>
+          <td>Lymphocyte</td>
+          <td>797, 31 errores</td>
+        </tr>
+        <tr>
+          <td>Granularity = no, cell_size = small, chromatin_density = loosely, nucleus_shape = unsegmented-indented</td>
+          <td>Monocyte</td>
+          <td>52, 2 errores</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>El árbol separa primero por granularidad. Esa sola variable divide granulocitos de agranulocitos. Después usa el tipo de gránulo para distinguir neutrófilos, eosinófilos y basófilos. Para los agranulocitos, usa tamaño, cromatina, relación núcleo/citoplasma y forma del núcleo. La frontera difícil es linfocito contra monocito, y ahí aparecen casi todos los errores.</p>
+
+  <h2>Árbol completo de Weka</h2>
+
+  <details>
+    <summary>Mostrar el texto completo del modelo</summary>
+    <pre class="tree">granularity = yes
+|   granule_type = small
+|   |   cytoplasm_colour = light blue: Neutrophil (2318.0/5.0)
+|   |   cytoplasm_colour = blue: Neutrophil (0.0)
+|   |   cytoplasm_colour = purple blue: Monocyte (2.0)
+|   granule_type = round: Eosinophil (2189.0/1.0)
+|   granule_type = coarse: Basophil (869.0/4.0)
+|   granule_type = nil: Eosinophil (1.0)
+granularity = no
+|   cell_size = big: Monocyte (848.0/8.0)
+|   cell_size = small
+|   |   chromatin_density = densely
+|   |   |   nuclear_cytoplasmic_ratio = low
+|   |   |   |   nucleus_shape = unsegmented-band: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = unsegmented-round: Lymphocyte (44.0/4.0)
+|   |   |   |   nucleus_shape = segmented-multilobed: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = segmented-bilobed: Lymphocyte (0.0)
+|   |   |   |   nucleus_shape = irregular
+|   |   |   |   |   cytoplasm_vacuole = no: Lymphocyte (2.0)
+|   |   |   |   |   cytoplasm_vacuole = yes: Monocyte (2.0)
+|   |   |   |   nucleus_shape = unsegmented-indented
+|   |   |   |   |   cytoplasm_colour = light blue: Monocyte (0.0)
+|   |   |   |   |   cytoplasm_colour = blue: Monocyte (22.0/2.0)
+|   |   |   |   |   cytoplasm_colour = purple blue
+|   |   |   |   |   |   cell_shape = round: Monocyte (29.0/9.0)
+|   |   |   |   |   |   cell_shape = irregular: Lymphocyte (3.0)
+|   |   nuclear_cytoplasmic_ratio = high: Lymphocyte (797.0/31.0)
+|   |   chromatin_density = loosely
+|   |   |   nucleus_shape = unsegmented-band: Monocyte (0.0)
+|   |   |   nucleus_shape = unsegmented-round: Lymphocyte (16.0/2.0)
+|   |   |   nucleus_shape = segmented-multilobed: Monocyte (0.0)
+|   |   |   nucleus_shape = segmented-bilobed: Monocyte (1.0)
+|   |   |   nucleus_shape = irregular: Monocyte (4.0/1.0)
+|   |   |   nucleus_shape = unsegmented-indented: Monocyte (52.0/2.0)
+
+Number of Leaves  : 	24
+Size of the tree : 	35</pre>
+  </details>
+
+  <div class="callout warning">
+    <span class="label">Para el documento</span>
+    <p>No pegues la captura de Weka. Usa esta versión en texto o la tabla de reglas. Si el documento necesita una figura, usa la estructura principal y deja el árbol completo en un anexo. La captura original no se lee y no aporta nada.</p>
+  </div>
+
+  <nav class="lesson-nav" aria-label="Navegación">
+    <a href="README.md">← README del dataset</a>
+    <a class="next" href="EVALUACION.md">Protocolo de evaluación →</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <p>WBCAtt · Árbol J48 entrenado con 7,199 células.</p>
+  <p><a href="README.md">README</a> · <a href="EVALUACION.md">Evaluación</a></p>
+</footer>
+
+</body>
+</html>

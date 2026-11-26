@@ -1,0 +1,4 @@
+weka-3-8-7/
+__pycache__/
+*.pyc
+.DS_Store

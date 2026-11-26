@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección 01 · El umbral que cuesta dinero</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/threshold-lab.js" defer></script>
+</head>
+<body>
+<main class="lesson">
+
+  <header class="lesson-header">
+    <span class="kicker">Lección 01 · Bloque 1</span>
+    <h1>El umbral que cuesta dinero</h1>
+    <p class="lede">Un modelo puede acertar el 91% de las veces y aun así tomar decisiones caras. La exactitud cuenta aciertos. No distingue entre una inspección innecesaria y una falla que nadie vio venir. Para eso está la matriz de costos.</p>
+    <p class="byline">Curso de aprendizaje sensible al costo · Preparación de examen</p>
+  </header>
+
+  <div class="win">
+    <span class="label">Lo que te llevas</span>
+    <p>Al terminar esta lección vas a poder calcular el umbral que minimiza el costo esperado con solo dos costos y una probabilidad. También vas a poder explicar por qué 0,5 es un caso especial y no una regla.</p>
+  </div>
+
+  <h2>Dos matrices que no son lo mismo</h2>
+
+  <p>Una flota de 1.000 vehículos tiene 100 fallas en el próximo mes. El modelo marca 150 vehículos. Atrapa 80 fallas y deja pasar 20. De los 900 vehículos sanos, marca 70 y deja tranquilos a 830.</p>
+
+  <div class="table-wrap">
+    <table class="matrix">
+      <caption>Matriz de confusión. Filas: lo que pasó. Columnas: lo que predijo el modelo.</caption>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="colhead">Predice falla</th>
+          <th class="colhead">Predice que está bien</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="rowhead">Falla real (100)</th>
+          <td class="diag">80<br><small>verdaderos positivos</small></td>
+          <td class="cost">20<br><small>falsos negativos</small></td>
+        </tr>
+        <tr>
+          <th class="rowhead">Está bien (900)</th>
+          <td class="cost">70<br><small>falsos positivos</small></td>
+          <td class="diag">830<br><small>verdaderos negativos</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>La matriz de confusión responde cuántos. La matriz de costos responde cuánto. Tienen la misma forma de 2×2 y significados distintos. Esta distinción aparece en casi todos los exámenes de este tema.</p>
+
+  <div class="table-wrap">
+    <table class="matrix">
+      <caption>Matriz de costos. Cada celda dice cuánto cuesta esa decisión, no cuántas veces ocurrió.</caption>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="colhead">Predice falla</th>
+          <th class="colhead">Predice que está bien</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="rowhead">Falla real</th>
+          <td class="diag">$0</td>
+          <td class="cost">$900<br><small>C<sub>FN</sub></small></td>
+        </tr>
+        <tr>
+          <th class="rowhead">Está bien</th>
+          <td class="cost">$150<br><small>C<sub>FP</sub></small></td>
+          <td class="diag">$0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Una falla no detectada cuesta $900: grúa, taller, vehículo fuera de servicio. Una inspección innecesaria cuesta $150. Los aciertos cuestan cero en este ejemplo. Es una simplificación, pero deja ver la mecánica. Si en tu problema inspeccionar cuesta dinero incluso cuando aciertas, suma ese costo a las dos ramas o usa una matriz de costos completa.</p>
+
+  <div class="callout warning">
+    <span class="label">Trampa de examen</span>
+    <p>Antes de operar, etiqueta las filas y las columnas. En este curso, las filas son la realidad y las columnas son la predicción. Weka lo hace al revés: en su documentación, la celda <code>i,j</code> es el costo de clasificar como <code>i</code> una instancia de clase <code>j</code>. Es decir, filas predichas y columnas reales. Si copias una matriz de Weka sin mirar las etiquetas, puedes terminar cobrando el error que no era.</p>
+  </div>
+
+  <p>La matriz de confusión cambia cuando cambias el modelo o el umbral. La matriz de costos no cambia: sale del negocio. Si el taller sube sus precios, la matriz de costos cambia. Si entrenas otro árbol, no.</p>
+
+  <h2>Del conteo al costo total</h2>
+
+  <p>Para pasar de una matriz a la otra, multiplica cada error por su costo y suma.</p>
+
+  <div class="formula">
+    <span class="eq">Costo total = FP × C<sub>FP</sub> + FN × C<sub>FN</sub></span>
+    <span class="where">FP son los falsos positivos, FN los falsos negativos. Los aciertos no suman porque su costo es cero en este ejemplo.</span>
+  </div>
+
+  <p>Con la tabla de arriba: 70 × 150 + 20 × 900 = 10.500 + 18.000 = <strong>28.500</strong>. El costo promedio por vehículo es 28,5.</p>
+
+  <p>Ahora compara tres estrategias posibles.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Estrategia</th>
+          <th>Falsos positivos</th>
+          <th>Falsos negativos</th>
+          <th>Costo total</th>
+          <th>Costo por vehículo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>No intervenir</td>
+          <td>0</td>
+          <td>100</td>
+          <td>$90.000</td>
+          <td>$90,00</td>
+        </tr>
+        <tr>
+          <td>Intervenir a todos</td>
+          <td>900</td>
+          <td>0</td>
+          <td>$135.000</td>
+          <td>$135,00</td>
+        </tr>
+        <tr>
+          <td>Modelo con umbral 0,5</td>
+          <td>70</td>
+          <td>20</td>
+          <td>$28.500</td>
+          <td>$28,50</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>El modelo acierta 910 de 1.000, un 91%. La exactitud suena bien. Pero lo que decide es el costo. No intervenir cuesta $90.000. Intervenir a todos cuesta $135.000. El modelo cuesta $28.500. Si solo miras exactitud, no puedes elegir entre esas tres estrategias.</p>
+
+  <h2>El umbral no es 0,5</h2>
+
+  <p>El umbral de 0,5 no es una ley. Es el caso especial en el que los dos errores cuestan lo mismo. Cuando una falla cuesta seis veces más que una inspección, el umbral tiene que bajar.</p>
+
+  <p>Sea <em>p</em> la probabilidad de que un vehículo falle. Si intervienes, pagas una inspección cuando el vehículo estaba sano: (1 − p) × 150. Si no intervienes, pagas la falla cuando ocurre: p × 900.</p>
+
+  <div class="formula">
+    <span class="eq">(1 − p) × C<sub>FP</sub> = p × C<sub>FN</sub></span>
+    <span class="where">El punto donde las dos acciones cuestan lo mismo.</span>
+  </div>
+
+  <p>Despeja p y obtienes la regla que vas a usar en el examen.</p>
+
+  <div class="formula">
+    <span class="eq">p* = <span class="frac"><span>C<sub>FP</sub></span><span>C<sub>FP</sub> + C<sub>FN</sub></span></span></span>
+    <span class="where">p* es el umbral óptimo. Si la probabilidad de falla supera p*, conviene predecir positivo.</span>
+  </div>
+
+  <p>Con 150 y 900: p* = 150 / 1.050 = 0,1429. Un 14,3%.</p>
+
+  <p>Si la probabilidad de falla supera 14,3%, inspecciona. Si está por debajo, no. Un 20% justifica la inspección. Un 10% no.</p>
+
+  <p>El umbral baja cuando el falso negativo se vuelve más caro. Si una falla cuesta $2.000, el umbral es 150 / 2.150 = 7,0%. Ahora una probabilidad de 10% ya justifica intervenir. Si la inspección se vuelve carísima, el umbral sube y necesitas más certeza antes de gastar.</p>
+
+  <div class="lab" data-threshold-lab>
+    <div class="lab-header">
+      <h3>Laboratorio: el precio de equivocarse</h3>
+      <span class="hint">Mueve los controles y mira la decisión</span>
+    </div>
+
+    <div class="lab-controls">
+      <div class="lab-control">
+        <label for="lab-cfn">Costo de un falso negativo, C<sub>FN</sub></label>
+        <input id="lab-cfn" data-cfn type="range" min="0" max="2000" step="50" value="900">
+        <output data-cfn-out>$900</output>
+      </div>
+      <div class="lab-control">
+        <label for="lab-cfp">Costo de un falso positivo, C<sub>FP</sub></label>
+        <input id="lab-cfp" data-cfp type="range" min="0" max="2000" step="50" value="150">
+        <output data-cfp-out>$150</output>
+      </div>
+      <div class="lab-control">
+        <label for="lab-p">Probabilidad de falla, p</label>
+        <input id="lab-p" data-p type="range" min="0" max="100" step="1" value="20">
+        <output data-p-out>20%</output>
+      </div>
+    </div>
+
+    <div class="lab-readout">
+      <div class="lab-result">
+        <span class="big" data-threshold-out>14,3%</span>
+        <span class="small">umbral óptimo, p* = C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>)</span>
+      </div>
+      <div class="lab-verdict" data-verdict>Calculando...</div>
+    </div>
+
+    <div class="prob-line" aria-hidden="true">
+      <div class="prob-threshold" data-threshold-marker style="left:14.3%"></div>
+      <div class="prob-marker" data-prob-marker data-label="p = 20%" style="left:20%"></div>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row">
+        <span>Predecir positivo</span>
+        <div class="bar-track"><div class="bar-fill pos" data-bar-pos></div></div>
+        <span class="bar-value" data-cost-pos>$120</span>
+      </div>
+      <div class="bar-row">
+        <span>Predecir negativo</span>
+        <div class="bar-track"><div class="bar-fill neg" data-bar-neg></div></div>
+        <span class="bar-value" data-cost-neg>$180</span>
+      </div>
+    </div>
+
+    <p class="small muted" style="margin-top:0.9rem; margin-bottom:0;">Los aciertos cuestan cero. El costo esperado de predecir positivo es (1 − p) × C<sub>FP</sub>. El de predecir negativo es p × C<sub>FN</sub>.</p>
+  </div>
+
+  <p>Prueba tres cosas en el laboratorio. Primero, baja p a 10% y mira cómo cambia la decisión. Segundo, iguala C<sub>FP</sub> y C<sub>FN</sub> en 900. El umbral debe quedar en 50%. Tercero, sube C<sub>FN</sub> a 2.000 y observa cuánto baja el umbral.</p>
+
+  <h2>Cómo resolverlo en el examen</h2>
+
+  <ol class="steps">
+    <li>Escribe la convención. Filas reales, columnas predichas. Marca cuál es la clase positiva y cuál es el evento que quieres detectar.</li>
+    <li>Identifica los dos costos. C<sub>FP</sub> es el costo de una falsa alarma. C<sub>FN</sub> es el costo de dejar pasar el evento.</li>
+    <li>Calcula p* = C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>).</li>
+    <li>Compara. Si p &gt; p*, predice positivo. Si p &lt; p*, predice negativo. Si p = p*, las dos acciones cuestan lo mismo.</li>
+    <li>Si piden costo esperado, calcula las dos expresiones y elige la menor. No confundas costo esperado con costo total. El primero es por instancia. El segundo es la suma del conjunto.</li>
+  </ol>
+
+  <h2>Practica</h2>
+
+  <div class="quiz" data-quiz data-explanation="150 / (150 + 900) = 0,1429. El falso negativo cuesta seis veces más, así que el umbral baja.">
+    <p class="quiz-prompt"><span class="qnum">1</span> Con C<sub>FP</sub> = 150 y C<sub>FN</sub> = 900, ¿cuál es el umbral óptimo?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">16,7%</button>
+      <button class="quiz-option" data-correct="false">50,0%</button>
+      <button class="quiz-option" data-correct="true">14,3%</button>
+      <button class="quiz-option" data-correct="false">85,7%</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="10% &lt; 14,3%. El costo de intervenir sería 0,9 × 150 = 135. El de no intervenir, 0,1 × 900 = 90. Gana no intervenir.">
+    <p class="quiz-prompt"><span class="qnum">2</span> Si p = 10% y el umbral es 14,3%, ¿qué decisión minimiza el costo esperado?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">Intervenir, porque 10% está por debajo del umbral.</button>
+      <button class="quiz-option" data-correct="true">No intervenir, porque 10% está por debajo del umbral.</button>
+      <button class="quiz-option" data-correct="false">No intervenir, porque 10% está por encima del umbral.</button>
+      <button class="quiz-option" data-correct="false">Intervenir, porque 10% está por encima del umbral.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="Si C_FN sube, el denominador crece y el umbral baja. Necesitas menos certeza para justificar la intervención.">
+    <p class="quiz-prompt"><span class="qnum">3</span> Si C<sub>FN</sub> sube y C<sub>FP</sub> no cambia, ¿qué le pasa al umbral?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">Sube, así que conviene intervenir con más probabilidad.</button>
+      <button class="quiz-option" data-correct="false">No cambia, porque el umbral depende de la prevalencia.</button>
+      <button class="quiz-option" data-correct="false">Se queda igual, porque el costo del falso positivo manda.</button>
+      <button class="quiz-option" data-correct="true">Baja, así que conviene intervenir con menos probabilidad.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="El costo esperado de predecir positivo es (1 − 0,20) × 150 = 120. El de predecir negativo es 0,20 × 900 = 180.">
+    <p class="quiz-prompt"><span class="qnum">4</span> Con p = 20%, C<sub>FP</sub> = 150 y C<sub>FN</sub> = 900, ¿cuánto cuesta predecir positivo?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">$180</button>
+      <button class="quiz-option" data-correct="true">$120</button>
+      <button class="quiz-option" data-correct="false">$900</button>
+      <button class="quiz-option" data-correct="false">$1.200</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <h2>Para llevar</h2>
+
+  <ul>
+    <li>La matriz de confusión cuenta. La matriz de costos pone precio. No son intercambiables.</li>
+    <li>Costo total = FP × C<sub>FP</sub> + FN × C<sub>FN</sub>.</li>
+    <li>p* = C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>). El 0,5 solo aparece cuando los dos errores cuestan lo mismo.</li>
+    <li>Si p &gt; p*, la acción positiva gana. Si p &lt; p*, la negativa gana. Si p = p*, da igual.</li>
+  </ul>
+
+  <div class="source-card">
+    <span class="label">Fuente primaria</span>
+    <p>Charles Elkan, <a href="https://ijcai.org/proceedings/2001/0133.pdf">"The Foundations of Cost-Sensitive Learning"</a> (IJCAI, 2001). Lee las secciones 1 y 1.3. Son tres páginas y contienen la regla que acabas de usar. Si el examen pide justificar el umbral, esa es la cita.</p>
+  </div>
+
+  <div class="ask">
+    <span class="label">Pregunta sin pena</span>
+    <p>Si algo no cierra, pregúntame. Puedo resolver otro caso numérico, revisar tu cálculo o explicarte la derivación paso a paso. También puedo mostrarte cómo se ve esto en Weka.</p>
+  </div>
+
+  <nav class="lesson-nav" aria-label="Navegación de la lección">
+    <a href="index.html">← Mapa del curso</a>
+    <a class="next" href="0002-curvas-roc-y-costo.html">Lección 02 · Curvas ROC y de costo →</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <p>Curso de aprendizaje sensible al costo. Lección 01 de 04.</p>
+  <p><a href="../reference/formulario.html">Formulario</a> · <a href="../MISSION.md">Misión</a> · <a href="../RESOURCES.md">Recursos</a></p>
+</footer>
+
+</body>
+</html>

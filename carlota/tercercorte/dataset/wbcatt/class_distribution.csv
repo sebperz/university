@@ -1,0 +1,16 @@
+split,label,count,percent
+train,Basophil,744,12.06
+train,Eosinophil,1876,30.41
+train,Lymphocyte,736,11.93
+train,Monocyte,829,13.44
+train,Neutrophil,1984,32.16
+val,Basophil,125,12.14
+val,Eosinophil,314,30.49
+val,Lymphocyte,111,10.78
+val,Monocyte,146,14.17
+val,Neutrophil,334,32.43
+test,Basophil,349,11.26
+test,Eosinophil,927,29.91
+test,Lymphocyte,367,11.84
+test,Monocyte,445,14.36
+test,Neutrophil,1011,32.62

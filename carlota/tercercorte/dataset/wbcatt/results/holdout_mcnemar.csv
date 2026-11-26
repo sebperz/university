@@ -1,0 +1,4 @@
+model_a,model_b,a_correct_b_wrong,a_wrong_b_correct,discordant,mcnemar_p,diff_pp,diff_ci_low_pp,diff_ci_high_pp
+Naive Bayes,J48,7,6,13,1.0,0.0323,-0.1936,0.2581
+Naive Bayes,MLP,8,9,17,1.0,-0.0323,-0.2904,0.2259
+J48,MLP,3,5,8,0.7266,-0.0645,-0.2581,0.0968

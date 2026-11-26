@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lección 02 · Curvas ROC y de costo</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/cost-curve-lab.js" defer></script>
+</head>
+<body>
+<main class="lesson">
+
+  <header class="lesson-header">
+    <span class="kicker">Lección 02 · Bloque 2</span>
+    <h1>ROC no te dice cuánto cuesta equivocarte</h1>
+    <p class="lede">ROC es una buena herramienta para describir un modelo y una mala respuesta cuando la pregunta es cuánto cuesta una decisión. La curva te dice qué pasa al mover el umbral. No te dice si un falso positivo cuesta $10 o $10.000.</p>
+    <p class="byline">Curso de aprendizaje sensible al costo · Preparación de examen</p>
+  </header>
+
+  <div class="win">
+    <span class="label">Lo que te llevas</span>
+    <p>Vas a poder leer una curva ROC sin confundirla con una métrica de negocio, calcular el costo esperado normalizado de dos clasificadores y explicar por qué el ganador cambia cuando cambian la prevalencia o los costos.</p>
+  </div>
+
+  <h2>Qué dice ROC y qué no</h2>
+
+  <p>Un clasificador binario produce un puntaje. Al mover el umbral, cambias la cantidad de verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos. La curva ROC grafica la tasa de verdaderos positivos contra la tasa de falsos positivos para todos los umbrales posibles.</p>
+
+  <div class="formula">
+    <span class="eq">TPR = TP / (TP + FN) &nbsp;&nbsp;&nbsp; FPR = FP / (FP + TN)</span>
+    <span class="where">TPR es la sensibilidad o recall. FPR es 1 − especificidad. Cada umbral produce un punto (FPR, TPR).</span>
+  </div>
+
+  <p>El área bajo la curva, AUC, resume todo en un número. Un AUC de 0,90 suena bien. Pero AUC promedia umbrales que quizá nunca uses. Tu decisión vive en un umbral concreto, no en el promedio.</p>
+
+  <p>Una curva ROC bien construida no depende de la prevalencia ni de los costos. Eso es una ventaja cuando todavía no sabes operar. También es el origen del problema. La curva describe la capacidad de discriminación del modelo, no el valor de la decisión.</p>
+
+  <h2>Las limitaciones que sí importan</h2>
+
+  <p>Si el examen pide limitaciones de ROC, no basta con decir "no muestra costos". Hay que explicar qué se pierde y por qué importa.</p>
+
+  <ol class="steps">
+    <li><strong>No incorpora costos.</strong> Dos modelos pueden tener la misma AUC y producir costos esperados distintos. ROC trata un falso positivo y un falso negativo como si fueran simétricos, y casi nunca lo son.</li>
+    <li><strong>No incorpora prevalencia.</strong> La misma TPR y la misma FPR producen precisiones muy distintas cuando la clase positiva es rara. En una flota con 1% de fallas, un FPR de 10% puede generar más falsas alarmas que fallas reales.</li>
+    <li><strong>AUC premia umbrales que no vas a usar.</strong> Un modelo puede ganar en AUC y perder en el punto de operación que te importa. Elegir por AUC es elegir por un promedio que no corresponde a tu decisión.</li>
+    <li><strong>Las curvas se cruzan y AUC esconde el cruce.</strong> Si A domina a B en una región y B domina en otra, ninguno es mejor en todo el rango. AUC convierte esa ambigüedad en un solo número y te hace creer que hay un ganador único.</li>
+    <li><strong>Con desbalance severo, ROC puede verse mejor de lo que es.</strong> La tasa de falsos positivos se vuelve pequeña porque hay muchos negativos. La curva de precisión y recall suele mostrar mejor el costo de las falsas alarmas.</li>
+  </ol>
+
+  <p>Ninguna de estas limitaciones hace que ROC sea inútil. Hace que ROC no sea suficiente. Para evaluar una decisión, necesitas costos y prevalencia. Para eso están las curvas de costo.</p>
+
+  <h2>La curva que sí habla de dinero</h2>
+
+  <p>Drummond y Holte proponen comprimir la prevalencia y los costos en un solo eje. El resultado se llama <em>PC(+)</em>, la probabilidad efectiva de la clase positiva.</p>
+
+  <div class="formula">
+    <span class="eq">PC(+) = <span class="frac"><span>p(+) × C<sub>FN</sub></span><span>p(+) × C<sub>FN</sub> + (1 − p(+)) × C<sub>FP</sub></span></span></span>
+    <span class="where">p(+) es la prevalencia de la clase positiva. C<sub>FN</sub> es el costo de un falso negativo. C<sub>FP</sub> es el costo de un falso positivo.</span>
+  </div>
+
+  <p>El eje vertical es el costo esperado normalizado.</p>
+
+  <div class="formula">
+    <span class="eq">NEC = FN × PC(+) + FP × (1 − PC(+))</span>
+    <span class="where">FN y FP son tasas, no conteos. NEC va de 0 a 1. Más bajo es mejor.</span>
+  </div>
+
+  <p>PC(+) va de 0 a 1. Cerca de 0, la clase negativa domina. Cerca de 1, la clase positiva domina. Cada clasificador se convierte en una línea recta. La línea más baja gana. Si dos líneas se cruzan, ninguno gana en todo el rango.</p>
+
+  <p>La ventaja práctica es directa. La curva de costo muestra el costo esperado sin obligarte a mirar un umbral abstracto. También puedes poner intervalos de confianza y comparar la significancia de dos clasificadores, algo que en ROC es incómodo. Drummond y Holte dedican buena parte del paper a ese punto.</p>
+
+  <h2>Un ejemplo con dos clasificadores</h2>
+
+  <p>Clasificador A: FP = 0,10, FN = 0,30. Clasificador B: FP = 0,20, FN = 0,15. B detecta más fallas, pero también genera más falsas alarmas.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>PC(+)</th>
+          <th>NEC de A</th>
+          <th>NEC de B</th>
+          <th>Ganador</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0,30</td>
+          <td>0,160</td>
+          <td>0,185</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td>0,80</td>
+          <td>0,260</td>
+          <td>0,160</td>
+          <td>B</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Con PC(+) = 0,30, A gana. Con PC(+) = 0,80, B gana. El cruce está en PC(+) = 0,40. Si el examen te da dos clasificadores y te pide cuál es mejor, la respuesta correcta casi nunca es "el de mayor AUC". Es "depende de PC(+)".</p>
+
+  <p>En ROC, A está en (0,10, 0,70) y B en (0,20, 0,85). B tiene mejor TPR y peor FPR. Cuál conviene depende de cuánto cueste cada error y de la prevalencia.</p>
+
+  <div class="lab" data-cost-curve-lab>
+    <div class="lab-header">
+      <h3>Laboratorio: dos clasificadores, un cruce</h3>
+      <span class="hint">Mueve prevalencia y ratio de costos</span>
+    </div>
+
+    <div class="lab-controls">
+      <div class="lab-control">
+        <label for="cc-p">Prevalencia de la clase positiva, p(+)</label>
+        <input id="cc-p" data-cc-p type="range" min="1" max="99" step="1" value="5">
+        <output data-cc-p-out>5%</output>
+      </div>
+      <div class="lab-control">
+        <label for="cc-r">Ratio de costos, C<sub>FN</sub> / C<sub>FP</sub></label>
+        <input id="cc-r" data-cc-r type="range" min="1" max="20" step="0.5" value="6">
+        <output data-cc-r-out>6,0</output>
+      </div>
+    </div>
+
+    <div class="lab-readout">
+      <div class="lab-result">
+        <span class="big" data-cc-pc>24%</span>
+        <span class="small">PC(+), probabilidad efectiva de la clase positiva</span>
+      </div>
+      <div class="lab-verdict" data-cc-verdict>Calculando...</div>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row">
+        <span>Clasificador A</span>
+        <div class="bar-track"><div class="bar-fill pos" data-cc-bar-a></div></div>
+        <span class="bar-value" data-cc-nec-a>0,148</span>
+      </div>
+      <div class="bar-row">
+        <span>Clasificador B</span>
+        <div class="bar-track"><div class="bar-fill neg" data-cc-bar-b></div></div>
+        <span class="bar-value" data-cc-nec-b>0,188</span>
+      </div>
+    </div>
+
+    <p class="small muted" style="margin-top:0.9rem; margin-bottom:0;">A: FP = 0,10, FN = 0,30. B: FP = 0,20, FN = 0,15. NEC = FN × PC(+) + FP × (1 − PC(+)).</p>
+  </div>
+
+  <p>Sube la prevalencia y mira cómo B empieza a ganar. Baja el ratio de costos y observa lo contrario. El clasificador no cambió. Cambió la condición de operación.</p>
+
+  <h2>Líneas de iso-costo</h2>
+
+  <p>Una línea de iso-costo conecta puntos de ROC con el mismo costo esperado. Su pendiente depende de la prevalencia y de los costos.</p>
+
+  <div class="formula">
+    <span class="eq">pendiente = <span class="frac"><span>(1 − p) × C<sub>FP</sub></span><span>p × C<sub>FN</sub></span></span> = <span class="frac"><span>1 − PC(+)</span><span>PC(+)</span></span></span>
+    <span class="where">Para una condición de operación, dibuja la línea con esa pendiente. El clasificador que toque la línea más baja es el mejor.</span>
+  </div>
+
+  <p>La convex hull de ROC contiene los clasificadores que pueden ser óptimos para algún costo y alguna prevalencia. Provost y Fawcett la usan para construir un clasificador híbrido que se adapta cuando las condiciones no están bien definidas. Es la misma idea que la curva de costo, vista desde ROC.</p>
+
+  <h2>Cómo resolverlo en el examen</h2>
+
+  <ol class="steps">
+    <li>Identifica qué te piden. Si es comparar modelos, no elijas por AUC sin mirar el punto de operación. Si es elegir umbral, usa la matriz de costos.</li>
+    <li>Para ROC, calcula TPR y FPR. Revisa dominancia y cruces. Un modelo domina si tiene mayor TPR y menor FPR al mismo tiempo.</li>
+    <li>Para curva de costo, calcula PC(+) y después NEC para cada modelo. El menor NEC gana en esa condición.</li>
+    <li>Para líneas de iso-costo, calcula la pendiente y elige el punto que toca la línea más baja.</li>
+    <li>Si piden limitaciones de ROC, menciona costos, prevalencia, punto de operación, cruces y desbalance severo.</li>
+  </ol>
+
+  <h2>Practica</h2>
+
+  <div class="quiz" data-quiz data-explanation="ROC describe la discriminación del modelo. No incluye los costos de cada error, así que no puede decir cuál decisión es más barata.">
+    <p class="quiz-prompt"><span class="qnum">1</span> ¿Qué información no aparece en una curva ROC?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">La tasa de verdaderos positivos.</button>
+      <button class="quiz-option" data-correct="false">La tasa de falsos positivos.</button>
+      <button class="quiz-option" data-correct="true">Los costos de cada tipo de error.</button>
+      <button class="quiz-option" data-correct="false">El efecto de mover el umbral.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="PC(+) combina la prevalencia y los dos costos. En ROC esa información queda fuera y se recupera con las líneas de iso-costo.">
+    <p class="quiz-prompt"><span class="qnum">2</span> ¿Qué combina el eje horizontal de una curva de costo?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">Sensibilidad y especificidad en TPR.</button>
+      <button class="quiz-option" data-correct="true">Prevalencia y costos en PC(+).</button>
+      <button class="quiz-option" data-correct="false">Umbrales y áreas en AUC.</button>
+      <button class="quiz-option" data-correct="false">Falsos positivos y negativos en FPR.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="NEC = 0,30 × 0,30 + 0,10 × 0,70 = 0,09 + 0,07 = 0,16.">
+    <p class="quiz-prompt"><span class="qnum">3</span> A tiene FP = 0,10 y FN = 0,30. Con PC(+) = 0,30, ¿cuál es su NEC?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">0,20</button>
+      <button class="quiz-option" data-correct="false">0,30</button>
+      <button class="quiz-option" data-correct="false">0,40</button>
+      <button class="quiz-option" data-correct="true">0,16</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="quiz" data-quiz data-explanation="Si las curvas se cruzan, cada modelo gana en una región distinta. El mejor depende de la prevalencia y de los costos, no de un número único.">
+    <p class="quiz-prompt"><span class="qnum">4</span> Dos curvas ROC se cruzan. ¿Qué implica para la decisión?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">El de mayor AUC domina en todos los costos.</button>
+      <button class="quiz-option" data-correct="true">Ninguno domina en todos los costos y prevalencias.</button>
+      <button class="quiz-option" data-correct="false">El de menor AUC domina en todos los costos.</button>
+      <button class="quiz-option" data-correct="false">Los dos cuestan lo mismo en cualquier umbral.</button>
+    </div>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+
+  <h2>Para llevar</h2>
+
+  <ul>
+    <li>ROC describe discriminación. No describe costo ni prevalencia.</li>
+    <li>PC(+) combina prevalencia y costos en un solo eje. NEC es el costo esperado normalizado.</li>
+    <li>NEC = FN × PC(+) + FP × (1 − PC(+)). Menor es mejor.</li>
+    <li>Si las curvas se cruzan, el ganador depende de la condición de operación. AUC no resuelve ese empate.</li>
+  </ul>
+
+  <div class="source-card">
+    <span class="label">Fuente primaria</span>
+    <p>Chris Drummond y Robert Holte, <a href="https://link.springer.com/content/pdf/10.1007/s10994-006-8199-5.pdf">"Cost curves: An improved method for visualizing classifier performance"</a> (Machine Learning, 2006). Lee las secciones 2, 3 y 4. Para ROC, el tutorial de <a href="https://people.inf.elte.hu/kiss/11dwhdm/roc.pdf">Tom Fawcett</a> cubre las limitaciones con más detalle.</p>
+  </div>
+
+  <div class="ask">
+    <span class="label">Pregunta sin pena</span>
+    <p>Si quieres, te resuelvo un ejercicio de curva de costo con tus números. También puedo explicarte por qué la pendiente de iso-costo es (1 − PC) / PC y de dónde sale la fórmula de PC(+).</p>
+  </div>
+
+  <nav class="lesson-nav" aria-label="Navegación de la lección">
+    <a href="0001-matriz-de-costos.html">← Lección 01 · El umbral que cuesta dinero</a>
+    <a class="next" href="0003-datos-algoritmo-postprocesamiento.html">Lección 03 · Datos, algoritmo o post-procesamiento →</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <p>Curso de aprendizaje sensible al costo. Lección 02 de 04.</p>
+  <p><a href="../reference/formulario.html">Formulario</a> · <a href="../MISSION.md">Misión</a> · <a href="../RESOURCES.md">Recursos</a></p>
+</footer>
+
+</body>
+</html>
