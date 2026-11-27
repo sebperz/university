@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Será un bot? · Verificador de perfiles</title>
+  <meta name="description" content="Landing de prueba para un verificador de perfiles públicos. Sin funcionalidad, solo diseño.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='74' font-family='Arial,sans-serif' font-size='66' font-weight='700' text-anchor='middle' fill='%23ff3b30'%3E%3F%3C/text%3E%3C/svg%3E">
+
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #0a0a0b;
+      --surface: #111113;
+      --surface-2: #161619;
+      --ink: #f2f2ef;
+      --muted: #8b8b91;
+      --line: #26262a;
+      --line-strong: #3a3a40;
+      --red: #ff3b30;
+      --red-soft: rgba(255, 59, 48, .12);
+      --ok: #3ddc97;
+      --sans: "Space Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+      background-size: 96px 96px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--red);
+      color: #0a0a0b;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    button, input { font-family: inherit; }
+
+    a { color: var(--red); text-underline-offset: 3px; }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+    }
+
+    .skip:focus { left: 16px; }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .rojo { color: var(--red); }
+
+    .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulso 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulso {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .3; }
+    }
+
+    /* ---------- barra ---------- */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 100%;
+      padding: 14px 24px;
+      border-top: 2px solid var(--red);
+      border-bottom: 1px solid var(--line);
+      background: rgba(10, 10, 11, .92);
+      backdrop-filter: blur(8px);
+    }
+
+    .marca {
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .signo { color: var(--red); }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    .topbar nav a {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .6875rem;
+      letter-spacing: .06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .topbar nav a:hover { color: var(--ink); }
+
+    /* ---------- base ---------- */
+
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .6875rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 6px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-size: .625rem;
+      letter-spacing: .08em;
+      line-height: 1.6;
+      vertical-align: 1px;
+    }
+
+    .seccion-head { margin-bottom: 28px; }
+
+    .seccion-head h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 500;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+
+    /* ---------- portada ---------- */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 56px;
+      align-items: center;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 72px 24px 60px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero h1 {
+      margin: 14px 0 22px;
+      font-size: clamp(3.1rem, 7.8vw, 5.7rem);
+      font-weight: 500;
+      line-height: .92;
+      letter-spacing: -.055em;
+    }
+
+    .deck {
+      max-width: 46ch;
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    .buscador {
+      display: flex;
+      align-items: center;
+      max-width: 600px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+
+    .buscador .prompt {
+      padding-left: 14px;
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: .875rem;
+      line-height: 1;
+    }
+
+    .buscador input {
+      flex: 1;
+      min-width: 0;
+      height: 52px;
+      padding: 0 12px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: .8125rem;
+    }
+
+    .buscador input::placeholder { color: #55555c; }
+
+    .buscador button {
+      height: 52px;
+      padding: 0 22px;
+      border: 0;
+      background: var(--red);
+      color: #0a0a0b;
+      font-family: var(--mono);
+      font-size: .6875rem;
+      font-weight: 500;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .buscador button:hover { background: #ff5a50; }
+
+    .nota {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .04em;
+    }
+
+    .plataformas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 26px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- panel de escaneo ---------- */
+
+    .scan {
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--red);
+      background: var(--surface);
+      font-family: var(--mono);
+    }
+
+    .scan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .625rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .scan-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--red);
+    }
+
+    .scan-body { padding: 16px 14px 14px; }
+
+    .scan-body p {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .scan-body .scan-user {
+      margin-bottom: 14px;
+      color: var(--ink);
+      font-size: .9375rem;
+      letter-spacing: -.01em;
+    }
+
+    .scan-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .6875rem;
+    }
+
+    .scan-row span:last-child { color: var(--ink); }
+
+    .scan-bar {
+      height: 3px;
+      margin: 14px 0 6px;
+      background: var(--line);
+    }
+
+    .scan-bar span {
+      display: block;
+      width: 78%;
+      height: 100%;
+      background: var(--red);
+    }
+
+    .scan-foot {
+      color: var(--red) !important;
+      font-size: .625rem !important;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- resultado ---------- */
+
+    .resultado {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .archivo {
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .archivo-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .archivo-top span:last-child { color: var(--red); }
+
+    .analisis {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .perfil {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .perfil-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      flex: none;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: .8125rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+
+    .perfil h3 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+    }
+
+    .handle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .6875rem;
+    }
+
+    .bio {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+
+    .datos {
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .6875rem;
+      line-height: 1.6;
+    }
+
+    .datos strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .sello {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .senales { padding: 24px; }
+
+    .indice {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .indice-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .etiqueta { color: var(--red); }
+
+    .indice-num {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 4px 0 10px;
+    }
+
+    .indice-num strong {
+      color: var(--red);
+      font-family: var(--sans);
+      font-size: 4.2rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .indice-num span {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .8125rem;
+    }
+
+    .barra-principal {
+      height: 3px;
+      background: var(--line);
+    }
+
+    .barra-principal span {
+      display: block;
+      height: 100%;
+      background: var(--red);
+    }
+
+    .lista-senales {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .senal {
+      display: grid;
+      grid-template-columns: 1fr 100px 36px;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .senal:last-child { border-bottom: 0; }
+
+    .senal-nombre {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .6875rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .track {
+      height: 2px;
+      background: var(--line);
+    }
+
+    .track span {
+      display: block;
+      height: 100%;
+      background: var(--ink);
+    }
+
+    .senal-valor {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .6875rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lectura {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-left: 2px solid var(--red);
+      background: var(--surface-2);
+    }
+
+    .lectura p { margin: 0; font-size: .875rem; line-height: 1.6; }
+
+    .mono-label {
+      margin: 0 0 6px !important;
+      color: var(--red) !important;
+      font-family: var(--mono);
+      font-size: .625rem !important;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .no-prueba {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.55;
+    }
+
+    .no-prueba strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .red {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .red-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .red-head span:first-child { color: var(--ink); }
+
+    .red svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 14px 0 6px;
+    }
+
+    .red-pie {
+      margin: 0;
+      color: var(--muted);
+      font-size: .6875rem;
+      line-height: 1.5;
+    }
+
+    /* ---------- cómo funciona ---------- */
+
+    .como {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pasos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .pasos article {
+      padding: 20px 24px 20px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .pasos article + article { padding-left: 24px; }
+
+    .pasos article:last-child {
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    .pasos article > span {
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .pasos h3 {
+      margin: 10px 0 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+
+    .pasos p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.55;
+    }
+
+    .aviso {
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.6;
+    }
+
+    .aviso strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ---------- límites ---------- */
+
+    .limites {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .limites-lista {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 40px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .limites-lista li {
+      display: flex;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+
+    .limites-lista li::before {
+      content: "×";
+      color: var(--red);
+      font-family: var(--mono);
+      line-height: 1.4;
+    }
+
+    .legal {
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- pie ---------- */
+
+    .pie {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 20px 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .pie-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* ---------- adaptación ---------- */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-top: 56px;
+      }
+
+      .scan { max-width: 520px; }
+
+      .analisis { grid-template-columns: 1fr; }
+
+      .perfil {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .pasos { grid-template-columns: 1fr; }
+
+      .pasos article,
+      .pasos article + article {
+        padding: 16px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .pasos article:last-child { border-bottom: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        gap: 12px;
+        padding: 12px 16px;
+      }
+
+      .topbar nav { display: none; }
+
+      .hero,
+      .resultado,
+      .como,
+      .limites { padding-left: 16px; padding-right: 16px; }
+
+      .hero { padding-top: 44px; padding-bottom: 44px; }
+
+      .hero h1 { font-size: clamp(2.8rem, 14vw, 4rem); }
+
+      .buscador button {
+        padding: 0 14px;
+        font-size: .625rem;
+      }
+
+      .archivo-top {
+        flex-wrap: wrap;
+        gap: 4px 16px;
+      }
+
+      .senal { grid-template-columns: 1fr 70px 32px; gap: 10px; }
+
+      .limites-lista { grid-template-columns: 1fr; }
+
+      .pie { flex-direction: column; gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <a class="marca" href="#contenido"><span class="signo">¿</span>Será un bot<span class="signo">?</span></a>
+    <span class="status"><span class="dot"></span> Sistema en línea</span>
+    <nav aria-label="Navegación principal">
+      <a href="#verificador">Verificador</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#limites">Límites</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" id="verificador">
+      <div class="hero-texto">
+        <p class="kicker">// Verificador de perfiles públicos <span class="tag">Prototipo</span></p>
+        <h1>¿Esta cuenta<br>es un <span class="rojo">bot?</span></h1>
+        <p class="deck">Pega el enlace de un perfil público. El verificador reúne señales de actividad, contenido y red, y te muestra un índice con la evidencia a la vista.</p>
+
+        <div class="buscador">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <label class="sr-only" for="url">Enlace del perfil público</label>
+          <input id="url" type="url" placeholder="https://x.com/usuario" autocomplete="off">
+          <button type="button" title="Prototipo visual: el botón no está activo">Analizar</button>
+        </div>
+
+        <p class="nota">Solo perfiles públicos · Datos simulados · Sin funcionalidad</p>
+
+        <div class="plataformas" aria-label="Plataformas previstas">
+          <span>X</span>
+          <span>TikTok</span>
+          <span>Instagram</span>
+          <span>Facebook</span>
+        </div>
+      </div>
+
+      <aside class="scan" aria-label="Panel de análisis simulado">
+        <div class="scan-head">
+          <span>Análisis</span>
+          <span class="scan-live"><span class="dot"></span> En vivo</span>
+        </div>
+        <div class="scan-body">
+          <p><span class="rojo">&gt;</span> analizando perfil</p>
+          <p class="scan-user">@cucuta_aldia_2026</p>
+          <div class="scan-row"><span>señales</span><span>5 / 6</span></div>
+          <div class="scan-row"><span>red</span><span>38 cuentas</span></div>
+          <div class="scan-row"><span>índice</span><span class="rojo">78 / 100</span></div>
+          <div class="scan-bar" aria-hidden="true"><span></span></div>
+          <p class="scan-foot">Coordinación alta</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="resultado" id="resultado">
+      <div class="seccion-head">
+        <p class="kicker">// Ejemplo de análisis</p>
+        <h2>Así se ve un resultado</h2>
+      </div>
+
+      <div class="archivo">
+        <div class="archivo-top">
+          <span>Caso 0042</span>
+          <span>Perfil público</span>
+          <span>Índice 78 / 100</span>
+        </div>
+
+        <div class="analisis">
+
+          <aside class="perfil" aria-label="Perfil analizado">
+            <div class="perfil-top">
+              <div class="avatar" aria-hidden="true">CA</div>
+              <div>
+                <h3>Cúcuta Al Día</h3>
+                <p class="handle">@cucuta_aldia_2026</p>
+              </div>
+            </div>
+
+            <p class="bio">Noticias 24/7 para nuestra ciudad. Síguenos para más.</p>
+            <p class="datos"><strong>61</strong> posts · <strong>214</strong> seguidores · sigue a <strong>4.820</strong></p>
+            <p class="datos">Cuenta creada hace 6 días.</p>
+            <p class="sello">Perfil simulado</p>
+          </aside>
+
+          <div class="senales">
+
+            <div class="indice">
+              <div class="indice-top">
+                <span>Índice de automatización</span>
+                <span class="etiqueta">Coordinación alta</span>
+              </div>
+              <div class="indice-num"><strong>78</strong><span>/ 100</span></div>
+              <div class="barra-principal" aria-hidden="true"><span style="width:78%"></span></div>
+            </div>
+
+            <div class="lista-senales" aria-label="Señales del análisis">
+              <div class="senal">
+                <span class="senal-nombre">Edad de la cuenta</span>
+                <div class="track" aria-hidden="true"><span style="width:82%"></span></div>
+                <span class="senal-valor">82</span>
+              </div>
+              <div class="senal">
+                <span class="senal-nombre">Sincronía temporal</span>
+                <div class="track" aria-hidden="true"><span style="width:91%"></span></div>
+                <span class="senal-valor">91</span>
+              </div>
+              <div class="senal">
+                <span class="senal-nombre">Repetición de texto</span>
+                <div class="track" aria-hidden="true"><span style="width:88%"></span></div>
+                <span class="senal-valor">88</span>
+              </div>
+              <div class="senal">
+                <span class="senal-nombre">Cadencia de publicación</span>
+                <div class="track" aria-hidden="true"><span style="width:74%"></span></div>
+                <span class="senal-valor">74</span>
+              </div>
+              <div class="senal">
+                <span class="senal-nombre">Cierre de la red</span>
+                <div class="track" aria-hidden="true"><span style="width:63%"></span></div>
+                <span class="senal-valor">63</span>
+              </div>
+            </div>
+
+            <div class="lectura">
+              <p class="mono-label">Lectura del sistema</p>
+              <p>El contenido fue amplificado por un grupo de cuentas que publican en bloque. Eso no prueba que la afirmación sea falsa. Prueba que la conversación no es orgánica. Antes de compartir, espera la verificación de un medio local.</p>
+            </div>
+
+            <p class="no-prueba"><strong>Lo que no prueba:</strong> una cuenta nueva, un avatar genérico o publicar de noche no confirman nada por sí solos. La edad, la cadencia y la red solo pesan juntas.</p>
+
+            <div class="red">
+              <div class="red-head">
+                <span>Red de amplificación</span>
+                <span>38 cuentas · 3 plataformas</span>
+              </div>
+
+              <svg viewBox="0 0 640 220" role="img" aria-label="Grafo simulado de una red de amplificación con un grupo coordinado en rojo">
+                <g stroke="#2a2a2e" stroke-width="1">
+                  <line x1="465" y1="55" x2="505" y2="75"></line>
+                  <line x1="505" y1="75" x2="545" y2="60"></line>
+                  <line x1="505" y1="75" x2="485" y2="110"></line>
+                  <line x1="485" y1="110" x2="525" y2="120"></line>
+                  <line x1="525" y1="120" x2="565" y2="100"></line>
+                  <line x1="485" y1="110" x2="455" y2="140"></line>
+                  <line x1="455" y1="140" x2="505" y2="150"></line>
+                  <line x1="505" y1="150" x2="550" y2="140"></line>
+                  <line x1="550" y1="140" x2="585" y2="125"></line>
+                  <line x1="465" y1="55" x2="425" y2="85"></line>
+                  <line x1="425" y1="85" x2="465" y2="105"></line>
+                  <line x1="545" y1="60" x2="605" y2="80"></line>
+                </g>
+
+                <g stroke="#ff3b30" stroke-opacity=".24" stroke-width="1">
+                  <line x1="150" y1="95" x2="120" y2="62"></line>
+                  <line x1="150" y1="95" x2="152" y2="48"></line>
+                  <line x1="150" y1="95" x2="182" y2="70"></line>
+                  <line x1="150" y1="95" x2="142" y2="128"></line>
+                  <line x1="150" y1="95" x2="172" y2="112"></line>
+                  <line x1="150" y1="95" x2="112" y2="112"></line>
+                  <line x1="150" y1="95" x2="202" y2="96"></line>
+                  <line x1="150" y1="95" x2="210" y2="66"></line>
+                  <line x1="150" y1="95" x2="96" y2="78"></line>
+                  <line x1="150" y1="95" x2="132" y2="148"></line>
+                  <line x1="150" y1="95" x2="166" y2="140"></line>
+                  <line x1="150" y1="95" x2="196" y2="128"></line>
+                  <line x1="150" y1="95" x2="250" y2="110" stroke-opacity=".12"></line>
+                  <line x1="150" y1="95" x2="330" y2="70" stroke-opacity=".12"></line>
+                </g>
+
+                <g fill="#4a4a50">
+                  <circle cx="465" cy="55" r="3"></circle>
+                  <circle cx="505" cy="75" r="3"></circle>
+                  <circle cx="545" cy="60" r="3"></circle>
+                  <circle cx="485" cy="110" r="3"></circle>
+                  <circle cx="525" cy="120" r="3"></circle>
+                  <circle cx="565" cy="100" r="3"></circle>
+                  <circle cx="455" cy="140" r="3"></circle>
+                  <circle cx="505" cy="150" r="3"></circle>
+                  <circle cx="550" cy="140" r="3"></circle>
+                  <circle cx="585" cy="125" r="3"></circle>
+                  <circle cx="425" cy="85" r="3"></circle>
+                  <circle cx="605" cy="80" r="3"></circle>
+                </g>
+
+                <g fill="#ff3b30">
+                  <circle cx="150" cy="95" r="7"></circle>
+                  <circle cx="120" cy="62" r="3.5"></circle>
+                  <circle cx="152" cy="48" r="3.5"></circle>
+                  <circle cx="182" cy="70" r="3.5"></circle>
+                  <circle cx="142" cy="128" r="3.5"></circle>
+                  <circle cx="172" cy="112" r="3.5"></circle>
+                  <circle cx="112" cy="112" r="3.5"></circle>
+                  <circle cx="202" cy="96" r="3.5"></circle>
+                  <circle cx="210" cy="66" r="3.5"></circle>
+                  <circle cx="96" cy="78" r="3.5"></circle>
+                  <circle cx="132" cy="148" r="3.5"></circle>
+                  <circle cx="166" cy="140" r="3.5"></circle>
+                  <circle cx="196" cy="128" r="3.5"></circle>
+                </g>
+              </svg>
+
+              <p class="red-pie">Cada punto es una cuenta. Las líneas conectan cuentas que publicaron el mismo texto con menos de 90 segundos de diferencia.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="como" id="como-funciona">
+      <div class="seccion-head">
+        <p class="kicker">// Cómo funciona</p>
+        <h2>Tres pasos, ninguna caja negra</h2>
+      </div>
+
+      <div class="pasos">
+        <article>
+          <span>01 / Recolección</span>
+          <h3>Pega el enlace</h3>
+          <p>Solo perfiles públicos. No se piden credenciales ni acceso a mensajes privados.</p>
+        </article>
+        <article>
+          <span>02 / Señales</span>
+          <h3>El sistema reúne datos</h3>
+          <p>Edad de la cuenta, cadencia, texto repetido, red de seguidores y plataforma. No evalúa si el contenido es verdadero.</p>
+        </article>
+        <article>
+          <span>03 / Lectura</span>
+          <h3>Revisa el resultado</h3>
+          <p>Un índice, la evidencia y los límites. La decisión final siempre es humana.</p>
+        </article>
+      </div>
+
+      <p class="aviso"><strong>El verificador no dice si una publicación es verdadera.</strong> Mide comportamiento. Una señal aislada no prueba nada, y por eso el resultado incluye lo que no puede afirmar.</p>
+    </section>
+
+    <section class="limites" id="limites">
+      <div class="seccion-head">
+        <p class="kicker">// Límites</p>
+        <h2>Lo que esta herramienta no hace</h2>
+      </div>
+
+      <ul class="limites-lista">
+        <li>No dice si una publicación es verdadera o falsa.</li>
+        <li>No identifica a la persona detrás de la cuenta.</li>
+        <li>No analiza perfiles privados ni mensajes directos.</li>
+        <li>No reemplaza la verificación periodística.</li>
+        <li>No acusa: muestra señales y su nivel de confianza.</li>
+        <li>No está conectada a ninguna plataforma en este prototipo.</li>
+      </ul>
+
+      <p class="legal">Una herramienta real necesitaría acceso autorizado a las plataformas, revisión legal y verificación humana. Esta página es solo un ejercicio de diseño: no extrae datos ni analiza cuentas reales.</p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <span>¿Será un bot? · Prototipo académico</span>
+    <span>Universidad Simón Bolívar, Cúcuta</span>
+    <span class="pie-status"><span class="dot"></span> Sin funcionalidad</span>
+  </footer>
+
+</body>
+</html>
